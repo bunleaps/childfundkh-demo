@@ -10,6 +10,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-childfund-sans), Arial, Helvetica, sans-serif;
   --font-block: var(--font-childfund-block), Arial, Helvetica, sans-serif;
+  --font-block-random-2: var(--font-childfund-block-random-2), Arial, Helvetica, sans-serif;
   --font-mono: "Courier New", Courier, monospace;
 }
 

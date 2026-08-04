@@ -6,7 +6,7 @@ import { brandColors, navigationLinks } from "../data/site";
 export function Header() {
   return (
     <header
-      className="border-b border-white/10 font-block"
+      className="font-block"
       style={{ backgroundColor: brandColors.darkGreen }}
     >
       <div className="mx-auto flex min-h-20 w-full max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-6 lg:px-8">

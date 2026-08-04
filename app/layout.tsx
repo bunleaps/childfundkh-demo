@@ -40,6 +40,11 @@ const childFundBlock = localFont({
   src: "../public/assets/fonts/ChildFund Block/ChildFundBlock-Regular.otf",
 });
 
+const childFundBlockRandom2 = localFont({
+  variable: "--font-childfund-block-random-2",
+  src: "../public/assets/fonts/ChildFund Block/ChildFundBlockRandom2-Regular.otf",
+});
+
 export const metadata: Metadata = {
   title: "ChildFund Cambodia",
   description: "A clean starting point for the ChildFund Cambodia website.",
@@ -49,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${childFundSans.variable} ${childFundBlock.variable} h-full antialiased`}
+      className={`${childFundSans.variable} ${childFundBlock.variable} ${childFundBlockRandom2.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-stone-50 font-sans text-slate-950">
         <div className="flex min-h-screen flex-col">
