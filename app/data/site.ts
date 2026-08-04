@@ -66,3 +66,45 @@ export const mission = {
     height: 420,
   },
 } as const;
+
+export const values = {
+  title: "Our Values",
+  cards: [
+    {
+      title: "Respect",
+      icon: "/assets/homepage/value/namaste.png",
+      alt: "Respect icon",
+    },
+    {
+      title: "Integrity",
+      icon: "/assets/homepage/value/trust.png",
+      alt: "Integrity icon",
+    },
+    {
+      title: "Collaboration",
+      icon: "/assets/homepage/value/collaboration.png",
+      alt: "Collaboration icon",
+    },
+    {
+      title: "Change",
+      icon: "/assets/homepage/value/change.png",
+      alt: "Change icon",
+    },
+    {
+      title: "Empowerment",
+      icon: "/assets/homepage/value/employee.png",
+      alt: "Empowerment icon",
+    },
+    {
+      title: "Excellence",
+      icon: "/assets/homepage/value/excellence.png",
+      alt: "Excellence icon",
+    },
+  ],
+  image: {
+    src: "/assets/homepage/value/image.png",
+    alt: "ChildFund Cambodia values",
+    width: 570,
+    height: 420,
+  },
+} as const;
