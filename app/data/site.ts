@@ -55,3 +55,14 @@ export const vision = {
     'A world without poverty where all children and young people can say:',
   lines: ["I am Safe", "I am educated", "I contribute", "I have a future"],
 } as const;
+
+export const mission = {
+  title: "Our Mission",
+  text: "We partner to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights.",
+  image: {
+    src: "/assets/homepage/mission.png",
+    alt: "Children participating in a ChildFund Cambodia activity",
+    width: 570,
+    height: 420,
+  },
+} as const;
