@@ -108,3 +108,86 @@ export const values = {
     height: 420,
   },
 } as const;
+
+export const stories = [
+  {
+    slug: "learning-with-confidence",
+    title: "Learning With Confidence",
+    brief:
+      "Children gain confidence through practical learning tools, supportive classrooms, and programs that help them stay curious.",
+    image: {
+      src: "/assets/homepage/stories/01.png",
+      alt: "Children reading a learning booklet",
+      width: 665,
+      height: 435,
+    },
+    body: [
+      "Across Cambodia, children learn best when they have supportive adults, useful tools, and safe spaces where curiosity is encouraged.",
+      "This story highlights how local programs can help children build confidence, strengthen foundational skills, and keep learning connected to daily life.",
+    ],
+  },
+  {
+    slug: "science-opens-doors",
+    title: "Science Opens Doors",
+    brief:
+      "Hands-on activities help young people explore new skills, ask better questions, and imagine new possibilities.",
+    image: {
+      src: "/assets/homepage/stories/02.png",
+      alt: "Children using a microscope in class",
+      width: 665,
+      height: 435,
+    },
+    body: [
+      "Science learning gives children a chance to experiment, observe, and discover the world around them in practical ways.",
+      "With access to learning materials and encouragement, young people can see themselves as problem solvers and future leaders.",
+    ],
+  },
+  {
+    slug: "safe-schools-stronger-futures",
+    title: "Safe Schools, Stronger Futures",
+    brief:
+      "Child-friendly schools create reliable places for children to learn, connect, and grow with their peers.",
+    image: {
+      src: "/assets/homepage/stories/03.png",
+      alt: "Students standing outside a school building",
+      width: 665,
+      height: 435,
+    },
+    body: [
+      "Schools are more than buildings. They are community anchors where children can learn, play, and feel part of something stable.",
+      "When communities invest in safe and inclusive learning environments, children have a stronger foundation for the future.",
+    ],
+  },
+  {
+    slug: "health-and-protection",
+    title: "Health And Protection",
+    brief:
+      "Programs that support wellbeing help children stay safe, informed, and prepared for everyday challenges.",
+    image: {
+      src: "/assets/homepage/stories/04.png",
+      alt: "Child wearing a protective face mask",
+      width: 665,
+      height: 435,
+    },
+    body: [
+      "Children need reliable information and supportive systems to stay safe in changing environments.",
+      "Health and protection work helps families and communities respond to risks while keeping children at the center.",
+    ],
+  },
+  {
+    slug: "community-joy",
+    title: "Community Joy",
+    brief:
+      "Children thrive when families, schools, and local partners work together around shared hopes.",
+    image: {
+      src: "/assets/homepage/stories/05.png",
+      alt: "Group of smiling children outside a school",
+      width: 665,
+      height: 435,
+    },
+    body: [
+      "Lasting change grows from relationships between children, families, schools, partners, and local leaders.",
+      "This story celebrates the joy and energy that appear when communities create space for every child to participate.",
+    ],
+  },
+] as const;

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { MissionSection } from "./components/MissionSection";
+import { OurStoriesSection } from "./components/OurStoriesSection";
 import { QuoteSection } from "./components/QuoteSection";
 import { ValuesSection } from "./components/ValuesSection";
 import { VisionSection } from "./components/VisionSection";
@@ -40,6 +41,7 @@ export default function Home() {
       <VisionSection />
       <MissionSection />
       <ValuesSection />
+      <OurStoriesSection />
     </>
   );
 }
