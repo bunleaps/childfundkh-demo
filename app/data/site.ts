@@ -42,3 +42,9 @@ export const footerLinks = [
   { label: "Impact", href: "#impact" },
   { label: "News", href: "#news" },
 ] as const;
+
+export const quoteParagraphs = [
+  "ChildFund Cambodia is the representative office of ChildFund Australia- an independent international development organization that works to reduce poverty for children in developing communities.",
+  "ChildFund Cambodia began working in Cambodia in 2007 and works in partnership to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights. Our works focus on child protection which builds resilience and community-based child protection mechanism, inclusive education and youth empowerment. ChildFund Cambodia is also working to strengthen the government’s policy frameworks to improve early grade reading performance through technology intervention and improved school governance. Our works also aim to promote child online safety to ensure that children are safe in all settings.",
+  "ChildFund Cambodia implements its programs in partnership with national civil society organizations, and in collaboration with relevant ministries and government departments.",
+] as const;
