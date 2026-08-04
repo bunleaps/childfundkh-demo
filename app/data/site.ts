@@ -48,3 +48,10 @@ export const quoteParagraphs = [
   "ChildFund Cambodia began working in Cambodia in 2007 and works in partnership to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights. Our works focus on child protection which builds resilience and community-based child protection mechanism, inclusive education and youth empowerment. ChildFund Cambodia is also working to strengthen the government’s policy frameworks to improve early grade reading performance through technology intervention and improved school governance. Our works also aim to promote child online safety to ensure that children are safe in all settings.",
   "ChildFund Cambodia implements its programs in partnership with national civil society organizations, and in collaboration with relevant ministries and government departments.",
 ] as const;
+
+export const vision = {
+  title: "Our Vision",
+  tagline:
+    'A world without poverty where all children and young people can say:',
+  lines: ["I am Safe", "I am educated", "I contribute", "I have a future"],
+} as const;
