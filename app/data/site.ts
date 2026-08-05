@@ -100,6 +100,84 @@ export const vision = {
   lines: ["I am Safe", "I am educated", "I contribute", "I have a future"],
 } as const;
 
+export const whereWeWorkHero = {
+  title: {
+    primary: "WHERE",
+    highlight: "WE WORK",
+  },
+  image: {
+    src: "/assets/about-us/where-we-work/map.png",
+    alt: "Map showing where ChildFund Cambodia works",
+    width: 1096,
+    height: 780,
+  },
+} as const;
+
+export const whereWeWorkOffices = {
+  title: "Our Offices",
+  intro:
+    "ChildFund Cambodia is an independent and non-religious international development organisation that works to reduce poverty for children in many of the world’s most disadvantaged communities.",
+  offices: [
+    {
+      name: "Phnom Penh office",
+      image: {
+        src: "/assets/about-us/where-we-work/offices/pp-office.png",
+        alt: "Phnom Penh office",
+        width: 570,
+        height: 420,
+      },
+      address:
+        "#30, Street 228, Sangkat Chaktomuk, Khan Daun Penh, Phnom Penh, Cambodia",
+      mailbox: "P.O. Box 93, Phnom Penh",
+      phone: "+855 (0) 23 224 158",
+    },
+    {
+      name: "Svay Rieng office",
+      image: {
+        src: "/assets/about-us/where-we-work/offices/svayrieng-office.png",
+        alt: "Svay Rieng office",
+        width: 570,
+        height: 420,
+      },
+      address:
+        "#439, Street 114, Phum Wat Laut, Sangkat Svay Rieng, Svay Rieng Town, Svay Rieng Province, Cambodia",
+      mailbox: "P.O. Box 99, Phnom Penh",
+      phone: "+855 (0) 44 715 215",
+    },
+    {
+      name: "Kratie office",
+      image: {
+        src: "/assets/about-us/where-we-work/offices/kratie-office.png",
+        alt: "Kratie office",
+        width: 570,
+        height: 420,
+      },
+      address:
+        "O'Russey 1 Village, Sangkat Orussey, Kratie Town, Kratie Province, Cambodia",
+      mailbox: "P.O. Box 93, Phnom Penh",
+      phone: "+855 (0) 72 210 278/281",
+    },
+    {
+      name: "Battambang office",
+      image: {
+        src: "/assets/about-us/where-we-work/offices/btb-office.png",
+        alt: "Battambang office",
+        width: 570,
+        height: 420,
+      },
+      address:
+        "Romchek 4 Village, Sangkat Rattanak, Battambang Town, Battambang Province, Cambodia",
+      mailbox: "P.O. Box 93, Phnom Penh",
+      phone: "+855 (0) 53 953 667",
+    },
+  ],
+  contactBar: {
+    label: "For all offices please contact",
+    email: "info@childfund.org.kh",
+    website: "www.childfund.org.kh",
+  },
+} as const;
+
 export const mission = {
   title: "Our Mission",
   text: "We partner to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights.",

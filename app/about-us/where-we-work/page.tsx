@@ -1,5 +1,11 @@
+import { OurOfficesSection } from "../../components/OurOfficesSection";
+import { WhereWeWorkHero } from "../../components/WhereWeWorkHero";
+
 export default function WhereWeWork() {
-    return (
-        <div className="bg-white">Hello, World!</div>
-    );
+  return (
+    <>
+      <WhereWeWorkHero />
+      <OurOfficesSection />
+    </>
+  );
 }
