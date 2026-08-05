@@ -7,7 +7,7 @@ export const brandColors = {
 
 export const navigationLinks = [
   {
-    label: "Who We Are",
+    label: "About Us",
     href: "#work",
     items: [
       { label: "About ChildFund", href: "#work" },
@@ -16,16 +16,11 @@ export const navigationLinks = [
     ],
   },
   {
-    label: "Programs",
+    label: "What We Do",
     href: "#programs",
-    items: [
-      { label: "Education", href: "#programs" },
-      { label: "Health", href: "#programs" },
-      { label: "Child Protection", href: "#programs" },
-    ],
   },
   {
-    label: "Impact",
+    label: "Stories",
     href: "#impact",
     items: [
       { label: "Stories", href: "#impact" },
@@ -33,7 +28,7 @@ export const navigationLinks = [
       { label: "Campaigns", href: "#impact" },
     ],
   },
-  { label: "News", href: "#news" },
+  { label: "Opportunity", href: "#news" },
 ] as const;
 
 export const footer = {
@@ -314,7 +309,7 @@ export const contact = {
     },
   ],
   graphic: {
-    src: "/assets/homepage/contact/graphic.png",
+    src: "/assets/homepage/contact/graphic-2.png",
     alt: "",
     width: 4096,
     height: 1366,

@@ -6,14 +6,14 @@ import { brandColors, navigationLinks } from "../data/site";
 export function Header() {
   return (
     <header
-      className="font-block"
+      className="font-block text-white"
       style={{ backgroundColor: brandColors.darkGreen }}
     >
-      <div className="mx-auto flex min-h-20 w-full max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-[70px] w-full max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
             alt="ChildFund Cambodia logo"
-            className="h-12 w-auto"
+            className="h-10 w-auto"
             height={48}
             priority
             src="/assets/logo.png"
@@ -23,17 +23,20 @@ export function Header() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 text-sm text-white lg:flex"
+          className="hidden items-center gap-8 text-[15px] font-bold uppercase leading-none tracking-normal lg:flex"
         >
           {navigationLinks.map((item) => (
             <div className="group relative" key={item.label}>
               <Link
-                className="flex h-11 items-center gap-1 rounded-md px-3 transition hover:bg-white/10"
+                className="flex h-11 items-center gap-1.5 transition hover:text-[#CFFE18]"
                 href={item.href}
               >
-                {item.label}
+                {item.label === "What We Do" ? "WHAT WE DO" : item.label}
                 {"items" in item ? (
-                  <FiChevronDown className="size-4" aria-hidden="true" />
+                  <FiChevronDown
+                    className="size-4 stroke-[2.25]"
+                    aria-hidden="true"
+                  />
                 ) : null}
               </Link>
 
@@ -59,17 +62,17 @@ export function Header() {
         <div className="flex items-center gap-3">
           <button
             aria-label="Search"
-            className="flex size-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#CFFE18] hover:text-[#CFFE18]"
+            className="flex size-11 items-center justify-center rounded-full text-white transition hover:text-[#CFFE18]"
             type="button"
           >
-            <FiSearch className="size-5" aria-hidden="true" />
+            <FiSearch className="size-8 stroke-[1.8]" aria-hidden="true" />
           </button>
           <Link
             href="#contact"
-            className="flex h-12 items-center rounded-full px-6 text-sm text-white shadow-sm transition hover:brightness-95"
+            className="flex h-[46px] items-center rounded-full px-7 text-[15px] font-bold uppercase leading-none text-white shadow-sm transition hover:brightness-95 sm:px-8"
             style={{ backgroundColor: brandColors.brightRed }}
           >
-            Contact Us
+            CONTACT US
           </Link>
         </div>
       </div>

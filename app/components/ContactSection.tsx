@@ -10,7 +10,7 @@ const icons = {
 
 export function ContactSection() {
   return (
-    <section className="bg-white px-5 py-10 sm:px-6 lg:px-8">
+    <section id="contact" className="bg-white px-5 py-10 sm:px-6 lg:px-8">
       <div
         className="font-childfund-sans mx-auto max-w-7xl overflow-hidden rounded-t-[22px] text-white"
         style={{
