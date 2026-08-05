@@ -10,7 +10,7 @@ export const navigationLinks = [
     label: "About Us",
     href: "#work",
     items: [
-      { label: "About ChildFund", href: "#work" },
+      { label: "Where We Work", href: "/about-us/where-we-work" },
       { label: "Our Team", href: "#work" },
       { label: "Local Partners", href: "#work" },
     ],
