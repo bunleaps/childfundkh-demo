@@ -1,52 +1,84 @@
+import Image from "next/image";
 import Link from "next/link";
-import { brandColors, footerLinks } from "../data/site";
+import { FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { brandColors, footer } from "../data/site";
+
+const socialIcons = {
+  YouTube: FaYoutube,
+  Facebook: FaFacebookF,
+  LinkedIn: FaLinkedinIn,
+} as const;
 
 export function Footer() {
   return (
     <footer
-      id="contact"
-      className="border-t border-white/10 text-white"
+      className="font-childfund-sans text-white"
       style={{ backgroundColor: brandColors.darkGreen }}
     >
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8">
-        <div>
-          <p className="text-lg font-semibold">ChildFund Cambodia</p>
-          <p className="mt-3 max-w-md text-sm leading-6 text-white/70">
-            Building a practical web foundation for sharing programs, stories,
-            and ways supporters can help children thrive.
-          </p>
+      <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 lg:px-8">
+        <Image
+          alt={footer.logo.alt}
+          className="h-auto w-36"
+          height={footer.logo.height}
+          src={footer.logo.src}
+          width={footer.logo.width}
+        />
+
+        <div className="mt-6 flex items-center gap-3">
+          {footer.socialLinks.map((link) => {
+            const Icon = socialIcons[link.label];
+
+            return (
+              <Link
+                aria-label={link.label}
+                className="flex size-5 items-center justify-center rounded bg-white text-[#0B3D25] transition hover:opacity-80"
+                href={link.href}
+                key={link.label}
+              >
+                <Icon aria-hidden="true" className="size-3.5" />
+              </Link>
+            );
+          })}
         </div>
 
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#CFFE18]">
-            Explore
-          </p>
-          <div className="mt-3 flex flex-col gap-2 text-sm text-white/70">
-            {footerLinks.map((link) => (
-              <Link className="hover:text-white" href={link.href} key={link.label}>
-                {link.label}
-              </Link>
+        <div className="my-8 h-px w-full bg-white/70" />
+
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_1.55fr]">
+          <div className="max-w-md text-sm leading-snug">
+            <p>{footer.description}</p>
+
+            <p className="mt-8">Address: {footer.address}</p>
+
+            <div className="mt-8 space-y-1">
+              {footer.contact.map((item) => (
+                <p key={item.label}>
+                  {item.label}:{" "}
+                  <Link className="hover:underline" href={item.href}>
+                    {item.value}
+                  </Link>
+                </p>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-3">
+            {footer.columns.map((column) => (
+              <div key={column.title}>
+                <p className="text-sm font-bold">{column.title}</p>
+                <div className="mt-4 flex flex-col gap-3 text-sm">
+                  {column.links.map((link) => (
+                    <Link
+                      className="w-fit transition hover:text-[#CFFE18]"
+                      href={link.href}
+                      key={link.label}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#CFFE18]">
-            Contact
-          </p>
-          <div className="mt-3 space-y-2 text-sm text-white/70">
-            <p>Phnom Penh, Cambodia</p>
-            <p>hello@childfundkh.org</p>
-          </div>
-        </div>
-      </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-5 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>
-            &copy; {new Date().getFullYear()} ChildFund Cambodia. All rights
-            reserved.
-          </p>
-          <p>Built with care for the next chapter.</p>
         </div>
       </div>
     </footer>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ContactSection } from "./components/ContactSection";
 import { MissionSection } from "./components/MissionSection";
 import { OurStoriesSection } from "./components/OurStoriesSection";
 import { QuoteSection } from "./components/QuoteSection";
@@ -44,6 +45,7 @@ export default function Home() {
       <ValuesSection />
       <OurStoriesSection />
       <SupportersSection />
+      <ContactSection />
     </>
   );
 }

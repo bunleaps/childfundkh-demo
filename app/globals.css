@@ -33,6 +33,11 @@ h6 {
   font-family: var(--font-childfund-block-random-2), Arial, Helvetica, sans-serif;
 }
 
+.font-childfund-sans,
+.font-childfund-sans * {
+  font-family: var(--font-childfund-sans), Arial, Helvetica, sans-serif !important;
+}
+
 a {
   text-underline-offset: 4px;
 }

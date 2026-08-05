@@ -36,12 +36,61 @@ export const navigationLinks = [
   { label: "News", href: "#news" },
 ] as const;
 
-export const footerLinks = [
-  { label: "Our Work", href: "#work" },
-  { label: "Programs", href: "#programs" },
-  { label: "Impact", href: "#impact" },
-  { label: "News", href: "#news" },
-] as const;
+export const footer = {
+  logo: {
+    src: "/assets/logo-white.png",
+    alt: "ChildFund Cambodia",
+    width: 715,
+    height: 188,
+  },
+  socialLinks: [
+    { label: "YouTube", href: "https://www.youtube.com/" },
+    { label: "Facebook", href: "https://www.facebook.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  ],
+  description:
+    "ChildFund Cambodia is an independent and non-religious international development organisation that works to reduce poverty for children in many of the world’s most disadvantaged communities.",
+  address:
+    "#30, Street 228, Sangkat Chaktomuk, Khan Daun Penh, Phnom Penh, Cambodia",
+  contact: [
+    { label: "T", value: "+855 (0) 23 224 158", href: "tel:+85523224158" },
+    {
+      label: "E",
+      value: "info@childfund.org.kh",
+      href: "mailto:info@childfund.org.kh",
+    },
+    {
+      label: "W",
+      value: "www.childfund.org.kh",
+      href: "https://www.childfund.org.kh",
+    },
+  ],
+  columns: [
+    {
+      title: "About Us",
+      links: [
+        { label: "About Us", href: "#work" },
+        { label: "Our Theory of Development", href: "#work" },
+        { label: "FAQs", href: "#work" },
+        { label: "Our Partners", href: "#work" },
+        { label: "Our Collaborator", href: "#work" },
+        { label: "Our Teams", href: "#work" },
+      ],
+    },
+    {
+      title: "Media",
+      links: [
+        { label: "Media Releases", href: "#news" },
+        { label: "Videos", href: "#news" },
+        { label: "Publications", href: "#news" },
+      ],
+    },
+    {
+      title: "Opportunity",
+      links: [{ label: "Jobs", href: "#news" }],
+    },
+  ],
+} as const;
 
 export const quoteParagraphs = [
   "ChildFund Cambodia is the representative office of ChildFund Australia- an independent international development organization that works to reduce poverty for children in developing communities.",
@@ -247,4 +296,27 @@ export const supporters = {
       alt: "Un Enfant par la Main",
     },
   ],
+} as const;
+
+export const contact = {
+  message:
+    "ChildFund has zero tolerance to all forms of abuse and violence including fraud, corruption and any misconduct by staff and partners. If you have feedback about our program activities or partners, please contact us on:",
+  channels: [
+    {
+      label: "feedback@childfund.com.kh",
+      href: "mailto:feedback@childfund.com.kh",
+      type: "email",
+    },
+    {
+      label: "090 660 007",
+      href: "tel:090660007",
+      type: "phone",
+    },
+  ],
+  graphic: {
+    src: "/assets/homepage/contact/graphic.png",
+    alt: "",
+    width: 4096,
+    height: 1366,
+  },
 } as const;
