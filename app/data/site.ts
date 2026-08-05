@@ -11,7 +11,7 @@ export const navigationLinks = [
     href: "#work",
     items: [
       { label: "Where We Work", href: "/about-us/where-we-work" },
-      { label: "Our Team", href: "#work" },
+      { label: "Our Theory and Team", href: "/about-us/theory-and-team" },
       { label: "Local Partners", href: "#work" },
     ],
   },
@@ -65,7 +65,7 @@ export const footer = {
       title: "About Us",
       links: [
         { label: "About Us", href: "#work" },
-        { label: "Our Theory of Development", href: "#work" },
+        { label: "Our Theory of Development", href: "/about-us/theory-and-team" },
         { label: "FAQs", href: "#work" },
         { label: "Our Partners", href: "#work" },
         { label: "Our Collaborator", href: "#work" },
@@ -219,6 +219,71 @@ export const whereWeWorkHistory = {
         alt: "ChildFund Cambodia working in Battambang and urban Phnom Penh in 2017",
         width: 650,
         height: 370,
+      },
+    },
+  ],
+} as const;
+
+export const theoryAndTeamHero = {
+  title: {
+    first: "Our",
+    second: "Theory of",
+    highlight: "Development",
+  },
+} as const;
+
+export const theoryAndTeamPoverty = {
+  lead:
+    "Our experience, learning, and reflection have led us to understand that poverty exists because people are:",
+  reasons: [
+    "Deprived of assets (human, capital, natural and social)",
+    "Excluded from their societies, and are invisible (lack of voice and the agency is weak or ineffective)",
+    "Experienced power differentials in their families, communities, societies, and across nations.",
+  ],
+} as const;
+
+export const theoryAndTeamThemes = {
+  intro:
+    "This understanding informs our program approach which is centred around four main themes:",
+  cards: [
+    {
+      title: "Access to Assets",
+      variant: "green",
+      icon: {
+        src: "/assets/about-us/theory-and-team/themes/access-asset.png",
+        alt: "Access to assets icons",
+        width: 209,
+        height: 205,
+      },
+    },
+    {
+      title: "Voice and Agency",
+      variant: "white",
+      icon: {
+        src: "/assets/about-us/theory-and-team/themes/voice-agency.png",
+        alt: "Voice and agency icons",
+        width: 181,
+        height: 181,
+      },
+    },
+    {
+      title: "Power",
+      variant: "green",
+      icon: {
+        src: "/assets/about-us/theory-and-team/themes/power.png",
+        alt: "Power icons",
+        width: 245,
+        height: 130,
+      },
+    },
+    {
+      title: "Protection",
+      variant: "white",
+      icon: {
+        src: "/assets/about-us/theory-and-team/themes/protection.png",
+        alt: "Protection icons",
+        width: 249,
+        height: 120,
       },
     },
   ],
