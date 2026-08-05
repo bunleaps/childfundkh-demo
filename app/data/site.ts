@@ -289,6 +289,76 @@ export const theoryAndTeamThemes = {
   ],
 } as const;
 
+export const theoryAndTeamLeadership = {
+  title: ["Our", "Leadership", "Team"],
+  cta: {
+    label: "Careers and Opportunity",
+    href: "#news",
+  },
+  members: [
+    {
+      name: "Hun Boramey",
+      role: "Country Director",
+      image: {
+        src: "/assets/about-us/theory-and-team/teams/hun-boramey.png",
+        alt: "Hun Boramey",
+        width: 350,
+        height: 350,
+      },
+    },
+    {
+      name: "Chan Narin",
+      role: "Head of Program",
+      image: {
+        src: "/assets/about-us/theory-and-team/teams/chan-narin.png",
+        alt: "Chan Narin",
+        width: 350,
+        height: 350,
+      },
+    },
+    {
+      name: "Oum Vongnarith",
+      role: "Head of Operations",
+      image: {
+        src: "/assets/about-us/theory-and-team/teams/oum-vongnarith.png",
+        alt: "Oum Vongnarith",
+        width: 350,
+        height: 350,
+      },
+    },
+    {
+      name: "Long Phearun",
+      role: "Svay Rieng and Prey Veng Provincial Manager",
+      image: {
+        src: "/assets/about-us/theory-and-team/teams/long-phearun.png",
+        alt: "Long Phearun",
+        width: 350,
+        height: 350,
+      },
+    },
+    {
+      name: "Thung Ly A",
+      role: "Battambang Provincial Manager",
+      image: {
+        src: "/assets/about-us/theory-and-team/teams/thung-lya.png",
+        alt: "Thung Ly A",
+        width: 350,
+        height: 350,
+      },
+    },
+    {
+      name: "Chhun Sona",
+      role: "Monitoring, Evaluation and Learning Manager",
+      image: {
+        src: "/assets/about-us/theory-and-team/teams/chhun-sona.png",
+        alt: "Chhun Sona",
+        width: 350,
+        height: 350,
+      },
+    },
+  ],
+} as const;
+
 export const mission = {
   title: "Our Mission",
   text: "We partner to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights.",
