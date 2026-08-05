@@ -178,6 +178,52 @@ export const whereWeWorkOffices = {
   },
 } as const;
 
+export const whereWeWorkHistory = {
+  title: "Our History",
+  items: [
+    {
+      year: "2007",
+      text: "ChildFund Cambodia established",
+      image: {
+        src: "/assets/about-us/where-we-work/history/2007.png",
+        alt: "ChildFund Cambodia establishment meeting in 2007",
+        width: 650,
+        height: 382,
+      },
+    },
+    {
+      year: "2008",
+      text: "ChildFund began working in Svay Rieng province",
+      image: {
+        src: "/assets/about-us/where-we-work/history/2008.png",
+        alt: "ChildFund Cambodia working in Svay Rieng in 2008",
+        width: 650,
+        height: 382,
+      },
+    },
+    {
+      year: "2012",
+      text: "ChildFund began working in Kratie province",
+      image: {
+        src: "/assets/about-us/where-we-work/history/2012.png",
+        alt: "ChildFund Cambodia working in Kratie in 2012",
+        width: 650,
+        height: 382,
+      },
+    },
+    {
+      year: "2017",
+      text: "ChildFund began working in Battambang province and urban Phnom Penh",
+      image: {
+        src: "/assets/about-us/where-we-work/history/2017.png",
+        alt: "ChildFund Cambodia working in Battambang and urban Phnom Penh in 2017",
+        width: 650,
+        height: 370,
+      },
+    },
+  ],
+} as const;
+
 export const mission = {
   title: "Our Mission",
   text: "We partner to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights.",

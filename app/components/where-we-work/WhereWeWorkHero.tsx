@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { brandColors, whereWeWorkHero } from "../data/site";
+import { brandColors, whereWeWorkHero } from "../../data/site";
 
 export function WhereWeWorkHero() {
   return (

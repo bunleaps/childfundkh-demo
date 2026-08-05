@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { FaEnvelope, FaGlobe, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
-import { brandColors, whereWeWorkOffices } from "../data/site";
+import { brandColors, whereWeWorkOffices } from "../../data/site";
 
 const officeDetailIcons = {
   address: FaMapMarkerAlt,

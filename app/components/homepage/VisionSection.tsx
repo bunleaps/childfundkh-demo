@@ -1,4 +1,4 @@
-import { brandColors, vision } from "../data/site";
+import { brandColors, vision } from "../../data/site";
 
 export function VisionSection() {
   return (

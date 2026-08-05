@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { brandColors, mission } from "../data/site";
+import { brandColors, mission } from "../../data/site";
 
 export function MissionSection() {
   return (

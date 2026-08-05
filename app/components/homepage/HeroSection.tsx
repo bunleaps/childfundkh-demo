@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { brandColors } from "../data/site";
+import { brandColors } from "../../data/site";
 
 export function HeroSection() {
   return (

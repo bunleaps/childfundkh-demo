@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { brandColors, supporters } from "../data/site";
+import { brandColors, supporters } from "../../data/site";
 
 const AUTOPLAY_DELAY = 4200;
 

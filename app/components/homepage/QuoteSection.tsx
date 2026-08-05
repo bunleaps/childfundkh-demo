@@ -1,4 +1,4 @@
-import { brandColors, quoteParagraphs } from "../data/site";
+import { brandColors, quoteParagraphs } from "../../data/site";
 
 export function QuoteSection() {
   return (

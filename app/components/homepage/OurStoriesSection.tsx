@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { brandColors, stories } from "../data/site";
+import { brandColors, stories } from "../../data/site";
 
 export function OurStoriesSection() {
   return (
