@@ -12,7 +12,7 @@ export const navigationLinks = [
     items: [
       { label: "Where We Work", href: "/about-us/where-we-work" },
       { label: "Our Theory and Team", href: "/about-us/theory-and-team" },
-      { label: "Local Partners", href: "#work" },
+      { label: "Our Partners and Collaborators", href: "/about-us/our-partners-and-collaborators" },
     ],
   },
   {
