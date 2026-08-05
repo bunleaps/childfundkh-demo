@@ -2,6 +2,7 @@ import Image from "next/image";
 import { MissionSection } from "./components/MissionSection";
 import { OurStoriesSection } from "./components/OurStoriesSection";
 import { QuoteSection } from "./components/QuoteSection";
+import { SupportersSection } from "./components/SupportersSection";
 import { ValuesSection } from "./components/ValuesSection";
 import { VisionSection } from "./components/VisionSection";
 import { brandColors } from "./data/site";
@@ -42,6 +43,7 @@ export default function Home() {
       <MissionSection />
       <ValuesSection />
       <OurStoriesSection />
+      <SupportersSection />
     </>
   );
 }

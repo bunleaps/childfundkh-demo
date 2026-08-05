@@ -191,3 +191,60 @@ export const stories = [
     ],
   },
 ] as const;
+
+export const supporters = {
+  title: "Our Supporters",
+  intro:
+    "We’re a member of the ChildFund Alliance, a global network of",
+  background: {
+    src: "/assets/homepage/supporter/bg.png",
+    alt: "ChildFund supporter background",
+  },
+  stats: [
+    {
+      value: "11",
+      label: "organizations",
+      tabLabel: "11 organizations",
+    },
+    {
+      value: "30M+",
+      label: "children",
+      tabLabel: "more than 30 million children",
+    },
+    {
+      value: "70+",
+      label: "countries",
+      tabLabel: "over 70 countries",
+    },
+  ],
+  logos: [
+    {
+      src: "/assets/homepage/supporter/logos/australian_aid.png",
+      alt: "Australian Aid",
+    },
+    {
+      src: "/assets/homepage/supporter/logos/barnfonden.png",
+      alt: "Barnfonden",
+    },
+    {
+      src: "/assets/homepage/supporter/logos/childfund_int.png",
+      alt: "ChildFund International",
+    },
+    {
+      src: "/assets/homepage/supporter/logos/childfund_kor.png",
+      alt: "ChildFund Korea",
+    },
+    {
+      src: "/assets/homepage/supporter/logos/educo.png",
+      alt: "Educo",
+    },
+    {
+      src: "/assets/homepage/supporter/logos/koica.png",
+      alt: "KOICA",
+    },
+    {
+      src: "/assets/homepage/supporter/logos/unenfant_parlamain.png",
+      alt: "Un Enfant par la Main",
+    },
+  ],
+} as const;
