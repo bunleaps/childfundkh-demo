@@ -79,7 +79,7 @@ export function Header() {
             <FiSearch className="size-8 stroke-[1.8]" aria-hidden="true" />
           </button>
           <Link
-            href="#contact"
+            href="/contact-us"
             className="flex h-[46px] items-center rounded-full px-7 text-[15px] font-bold uppercase leading-none text-white shadow-sm transition hover:brightness-95 sm:px-8"
             style={{ backgroundColor: brandColors.brightRed }}
           >

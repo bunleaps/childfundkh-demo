@@ -8,7 +8,7 @@ export const brandColors = {
 export const navigationLinks = [
   {
     label: "About Us",
-    href: "#work",
+    href: "#about-us",
     items: [
       { label: "Where We Work", href: "/about-us/where-we-work" },
       { label: "Our Theory and Team", href: "/about-us/theory-and-team" },
@@ -24,14 +24,14 @@ export const navigationLinks = [
   },
   {
     label: "Stories",
-    href: "#impact",
+    href: "#stories",
     items: [
-      { label: "Stories", href: "#impact" },
-      { label: "Reports", href: "#impact" },
-      { label: "Campaigns", href: "#impact" },
+      { label: "Media Press Release", href: "/media-press-release" },
+      { label: "Annual Reports", href: "/annual-reports" },
+      { label: "Our Story", href: "/stories" },
     ],
   },
-  { label: "Opportunity", href: "#news" },
+  { label: "Opportunity", href: "/opportunity" },
 ] as const;
 
 export const footer = {
