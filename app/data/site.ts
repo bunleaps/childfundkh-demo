@@ -587,6 +587,62 @@ export const partnersCollaboratorsCollaborators = [
   },
 ] as const;
 
+export const whatWeDoEducationQuote = {
+  label: "Education",
+  text: "We aim to ensure that all children have equitable access to quality education in schools, which are well managed and accountable to local communities, or through non-formal programs, in order for them to achieve their full potential.",
+} as const;
+
+export const whatWeDoEducationWidget = {
+  background: {
+    src: "/assets/what-we-do/widget/bg.png",
+    alt: "Children learning with tablets",
+  },
+  items: [
+    {
+      number: "1",
+      title: "Improve Education",
+      description:
+        "Advocacy on improving education at the national and local governance levels.",
+      variant: "lightGreen",
+    },
+    {
+      number: "2",
+      title: "Promote relationships",
+      description:
+        "Strengthening relationships between children, families, schools, and local duty-bearers.",
+      variant: "red",
+    },
+    {
+      number: "3",
+      title: "Build principals",
+      description:
+        "Supporting school principals and education leaders to create safer, better managed schools.",
+      variant: "neon",
+    },
+    {
+      number: "4",
+      title: "Non-formal education",
+      description:
+        "Creating flexible learning pathways for children and young people outside formal classrooms.",
+      variant: "lightGreen",
+    },
+    {
+      number: "5",
+      title: "Harnessing innovation",
+      description:
+        "Using practical innovation to improve learning quality and strengthen child-friendly systems.",
+      variant: "red",
+    },
+    {
+      number: "6",
+      title: "Provision hardware",
+      description:
+        "Providing hardware and learning tools that help schools deliver stronger education programs.",
+      variant: "neon",
+    },
+  ],
+} as const;
+
 export const mission = {
   title: "Our Mission",
   text: "We partner to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights.",
