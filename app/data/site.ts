@@ -643,6 +643,128 @@ export const whatWeDoEducationWidget = {
   ],
 } as const;
 
+export const whatWeDoDisasterRisk = {
+  title: ["Disaster Risk", "Reduction &", "Emergency Response"],
+  text: "We aim to reduce the risk of disasters in communities and build the capacity of local authorities, children and their families to respond to emergencies.",
+} as const;
+
+export const whatWeDoDisasterPrograms = {
+  image: {
+    src: "/assets/what-we-do/01.png",
+    alt: "Flooded community supported by ChildFund Cambodia",
+    width: 1050,
+    height: 650,
+  },
+  items: [
+    {
+      label:
+        "Improve livelihoods by providing vocational training to youth and families",
+      variant: "green",
+    },
+    {
+      label: "Disaster Risk Reduction and Climate Change Adaptation",
+      variant: "cream",
+    },
+    {
+      label: "Local Governance",
+      variant: "green",
+    },
+    {
+      label: "Youth Development",
+      variant: "cream",
+    },
+    {
+      label: "Cross-Cutting Issues",
+      variant: "green",
+    },
+  ],
+} as const;
+
+export const whatWeDoHealth = {
+  title: "Health",
+  text: "We aim to improve community access to public health services and reduce mortality rates.",
+  image: {
+    src: "/assets/what-we-do/02.png",
+    alt: "Caregiver feeding children at home",
+    width: 1050,
+    height: 650,
+  },
+  cards: [
+    {
+      title: "Community Water, Sanitation & Hygiene",
+      icon: {
+        src: "/assets/what-we-do/water-tap.png",
+        alt: "Water tap icon",
+        width: 512,
+        height: 512,
+      },
+    },
+    {
+      title: "Nutrition",
+      icon: {
+        src: "/assets/what-we-do/rice.png",
+        alt: "Nutrition icon",
+        width: 512,
+        height: 512,
+      },
+    },
+  ],
+} as const;
+
+export const whatWeDoChildProtection = {
+  title: ["Child Protection", "and Resilience"],
+  text: "We want all children to feel safe in their communities, to feel protected by known and functioning services, and be able to respond to challenges they will face in life.",
+  background: {
+    src: "/assets/what-we-do/bg.png",
+    alt: "Children in a ChildFund Cambodia community",
+  },
+} as const;
+
+export const whatWeDoChildProtectionPrograms = [
+  {
+    label:
+      "Supporting national and regional child forums and ensuring children voice on matters that are important to them",
+    variant: "green",
+    wide: true,
+  },
+  {
+    label: "Educating communities about children's rights",
+    variant: "cream",
+  },
+  {
+    label: "Establishing child protection and child groups",
+    variant: "green",
+  },
+  {
+    label: "Building resilience",
+    variant: "cream",
+  },
+  {
+    label: "National-level engagement",
+    variant: "green",
+  },
+  {
+    label: "Regional integration",
+    variant: "cream",
+  },
+] as const;
+
+export const whatWeDoSocialEmotional = {
+  title: ["Social & Emotional", "Learning"],
+  text: "We aim to make sure children from all background could participate in the decisions that will affect their life and future.",
+  image: {
+    src: "/assets/what-we-do/04.png",
+    alt: "Child participating in a learning activity",
+    width: 1050,
+    height: 650,
+  },
+  programs: [
+    "Safe Migration",
+    "Children with Disabilities",
+    "Community Voices / Participation",
+  ],
+} as const;
+
 export const mission = {
   title: "Our Mission",
   text: "We partner to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights.",
