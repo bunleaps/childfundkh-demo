@@ -1,13 +1,24 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FiChevronDown, FiSearch } from "react-icons/fi";
 import { brandColors, navigationLinks } from "../data/site";
 
 export function Header() {
+  const pathname = usePathname();
+  const hasLightGreenHeader =
+    pathname === "/about-us/our-partners-collaborators";
+
   return (
     <header
       className="font-block text-white"
-      style={{ backgroundColor: brandColors.darkGreen }}
+      style={{
+        backgroundColor: hasLightGreenHeader
+          ? brandColors.lightGreen
+          : brandColors.darkGreen,
+      }}
     >
       <div className="mx-auto flex min-h-[70px] w-full max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center">

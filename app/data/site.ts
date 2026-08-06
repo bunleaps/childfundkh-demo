@@ -12,12 +12,15 @@ export const navigationLinks = [
     items: [
       { label: "Where We Work", href: "/about-us/where-we-work" },
       { label: "Our Theory and Team", href: "/about-us/theory-and-team" },
-      { label: "Our Partners and Collaborators", href: "/about-us/our-partners-and-collaborators" },
+      {
+        label: "Our Partners and Collaborators",
+        href: "/about-us/our-partners-collaborators",
+      },
     ],
   },
   {
     label: "What We Do",
-    href: "#programs",
+    href: "/what-we-do",
   },
   {
     label: "Stories",
@@ -65,10 +68,16 @@ export const footer = {
       title: "About Us",
       links: [
         { label: "About Us", href: "#work" },
-        { label: "Our Theory of Development", href: "/about-us/theory-and-team" },
+        {
+          label: "Our Theory of Development",
+          href: "/about-us/theory-and-team",
+        },
         { label: "FAQs", href: "#work" },
-        { label: "Our Partners", href: "#work" },
-        { label: "Our Collaborator", href: "#work" },
+        { label: "Our Partners", href: "/about-us/our-partners-collaborators" },
+        {
+          label: "Our Collaborator",
+          href: "/about-us/our-partners-collaborators",
+        },
         { label: "Our Teams", href: "#work" },
       ],
     },
@@ -96,7 +105,7 @@ export const quoteParagraphs = [
 export const vision = {
   title: "Our Vision",
   tagline:
-    'A world without poverty where all children and young people can say:',
+    "A world without poverty where all children and young people can say:",
   lines: ["I am Safe", "I am educated", "I contribute", "I have a future"],
 } as const;
 
@@ -233,8 +242,7 @@ export const theoryAndTeamHero = {
 } as const;
 
 export const theoryAndTeamPoverty = {
-  lead:
-    "Our experience, learning, and reflection have led us to understand that poverty exists because people are:",
+  lead: "Our experience, learning, and reflection have led us to understand that poverty exists because people are:",
   reasons: [
     "Deprived of assets (human, capital, natural and social)",
     "Excluded from their societies, and are invisible (lack of voice and the agency is weak or ineffective)",
@@ -358,6 +366,226 @@ export const theoryAndTeamLeadership = {
     },
   ],
 } as const;
+
+export const partnersCollaboratorsHero = {
+  title: {
+    highlight: "Our",
+    lines: ["Partners", "Collaborators"],
+  },
+} as const;
+
+export const partnersCollaboratorsIntro = {
+  text: "ChildFund Works closely with local NGOs by strengthening their capacities and utilize their expertise to bring change to the life of children in their target areas.",
+  label: "Our Partners",
+  background: {
+    src: "/assets/about-us/our-partners-collaborators/bg.png",
+    alt: "ChildFund Cambodia partner background",
+  },
+} as const;
+
+export const partnersCollaboratorsPartners = [
+  {
+    name: "KAFDOC - Khmer Association Development of Countryside Cambodia",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/kafdoc.png",
+      alt: "KAFDOC logo",
+      width: 166,
+      height: 166,
+    },
+    description:
+      "We work on child protection projects in Battambang Province from 10 February 2020 till 10 February 2024.",
+  },
+  {
+    name: "KAPE - Kampuchea Action for Primary Education",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/kape.png",
+      alt: "KAPE logo",
+      width: 167,
+      height: 166,
+    },
+    description:
+      "We work on Education projects including Easy2Learn and New Generation School in Svay Rieng and Kratie Provinces from 1 July 2018 till 30 June 2021.",
+  },
+  {
+    name: "KHEN - Khmer NGO for Education",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/khen.png",
+      alt: "KHEN logo",
+      width: 230,
+      height: 127,
+    },
+    description:
+      "We work on Education projects in Battambang Province from 1 July 2019 till 30 June 2021.",
+  },
+  {
+    name: "LWD - Life with Dignity",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/lwd.png",
+      alt: "LWD logo",
+      width: 274,
+      height: 127,
+    },
+    description:
+      "We work on Disaster Risk Reduction project in Svay Rieng Province from 1 July 2018 till 30 June 2021.",
+  },
+  {
+    name: "CCPCR - The Cambodia Center for the Protection for Children Right",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/ccpcr.png",
+      alt: "CCPCR logo",
+      width: 163,
+      height: 167,
+    },
+    description:
+      "We work on child protection projects in Svay Rieng and Prey Veng Provinces from 1 October 2018 till 30 June 2021.",
+  },
+  {
+    name: "KMR - Komar Rikreay Association",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/kmr.png",
+      alt: "KMR logo",
+      width: 148,
+      height: 145,
+    },
+    description:
+      "We work on child protection projects in Battambang Province from 1 November 2019 till 1 October 2022.",
+  },
+  {
+    name: "CDPO - Cambodian Disabled People's Organisation",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/cdpo.png",
+      alt: "CDPO logo",
+      width: 168,
+      height: 166,
+    },
+    description:
+      "We work on child protection projects in Battambang Province from 10 February 2020 till 10 February 2024.",
+  },
+  {
+    name: "NRD - Northeastern Rural Development",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/nrd.png",
+      alt: "NRD logo",
+      width: 166,
+      height: 166,
+    },
+    description:
+      "We work on Disaster Risk Reduction project in Kratie Province from 1 July 2019 till 30 May 2021.",
+  },
+  {
+    name: "WOMEN - Women Organisation for Modern Economy and Nursing",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/women.png",
+      alt: "WOMEN logo",
+      width: 169,
+      height: 138,
+    },
+    description:
+      "We work on child protection projects in Prey Veng Province from 2 March 2020 till 29 February 2024.",
+  },
+  {
+    name: "CAD - Children's Action for Development",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/cad.png",
+      alt: "CAD logo",
+      width: 185,
+      height: 130,
+    },
+    description:
+      "We work on projects in Battambang Province from 17 November 2020 till 30 November 2023.",
+  },
+  {
+    name: "WP - Wathanakpheap",
+    logo: {
+      src: "/assets/about-us/our-partners-collaborators/partners/wp.png",
+      alt: "Wathanakpheap logo",
+      width: 144,
+      height: 146,
+    },
+    description:
+      "We work on health projects in Kratie Province from 1 July 2018 till 30 June 2021.",
+  },
+] as const;
+
+export const partnersCollaboratorsCollaboratorsIntro = {
+  label: "Our Partners",
+  text: "ChildFund work closely with Royal Government of Cambodia especially the following ministries and some relevant international organizations below:",
+} as const;
+
+export const partnersCollaboratorsCollaborators = [
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/01.png",
+    alt: "Collaborator logo 1",
+    width: 135,
+    height: 129,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/02.png",
+    alt: "Collaborator logo 2",
+    width: 123,
+    height: 129,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/03.png",
+    alt: "Collaborator logo 3",
+    width: 128,
+    height: 130,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/04.png",
+    alt: "Collaborator logo 4",
+    width: 162,
+    height: 129,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/05.png",
+    alt: "Collaborator logo 5",
+    width: 127,
+    height: 130,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/06.png",
+    alt: "Collaborator logo 6",
+    width: 128,
+    height: 129,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/07.png",
+    alt: "Collaborator logo 7",
+    width: 280,
+    height: 130,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/08.png",
+    alt: "Plan International logo",
+    width: 280,
+    height: 130,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/09.png",
+    alt: "Save the Children logo",
+    width: 280,
+    height: 130,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/10.png",
+    alt: "SOS Children's Villages Cambodia logo",
+    width: 280,
+    height: 130,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/11.png",
+    alt: "Terre des Hommes International Federation logo",
+    width: 280,
+    height: 130,
+  },
+  {
+    src: "/assets/about-us/our-partners-collaborators/collaborators/12.png",
+    alt: "World Vision logo",
+    width: 280,
+    height: 130,
+  },
+] as const;
 
 export const mission = {
   title: "Our Mission",
@@ -497,8 +725,7 @@ export const stories = [
 
 export const supporters = {
   title: "Our Supporters",
-  intro:
-    "We’re a member of the ChildFund Alliance, a global network of",
+  intro: "We’re a member of the ChildFund Alliance, a global network of",
   background: {
     src: "/assets/homepage/supporter/bg.png",
     alt: "ChildFund supporter background",
