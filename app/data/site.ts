@@ -765,6 +765,91 @@ export const whatWeDoSocialEmotional = {
   ],
 } as const;
 
+export const mediaPressReleaseHero = {
+  title: {
+    first: "MEDIA",
+    second: "PRESS",
+    highlight: "RELEASE",
+  },
+} as const;
+
+export const mediaPressReleaseVideos = [
+  {
+    title:
+      "ChildFund Cambodia support rural communities during the Covid-19 outbreak",
+    href: "https://youtu.be/9dHpoQmXQsg",
+    description:
+      "Covid-19 put people around the world at high risk, while in Cambodia rural communities especially children did not well prepared for the outbreak, making them very vulnerable. ChildFund Cambodia works closely with local government to make sure children stay safe and educated in a safe environment and their families are able to survive during such critical time.",
+    image: {
+      src: "/assets/media-press-release/vids/01.jpg",
+      alt: "ChildFund Cambodia support rural communities during Covid-19",
+      width: 570,
+      height: 340,
+    },
+  },
+  {
+    title:
+      "Training on Disability Inclusive in Samlout district, Battambang Province",
+    href: "https://www.youtube.com/watch?v=MXgoflGaX1k",
+    description:
+      "ChildFund Cambodia with support from Barnfonden (Sweden) help to improve knowledge on Disability Inclusion to teachers, communities, local authorities to make sure that children with disability was in their priority job.",
+    image: {
+      src: "/assets/media-press-release/vids/02.jpg",
+      alt: "Training on Disability Inclusive in Samlout district",
+      width: 570,
+      height: 340,
+    },
+  },
+  {
+    title: "How is ChildFund helping Cambodian children affected by floods?",
+    href: "https://www.youtube.com/watch?v=nyWRyTmvchg&list=PL_taAHeAFGjTbbBwS5x0JDoeyFhmXPbLq&index=14",
+    description:
+      "ChildFund is helping families affected by flooding in Cambodia. Emergency packs include rice, water containers, soap, food and living supplies, while Child-Friendly Spaces help children stay safe and continue learning.",
+    image: {
+      src: "/assets/media-press-release/vids/03.png",
+      alt: "Families crossing flood water by boat",
+      width: 677,
+      height: 340,
+    },
+  },
+  {
+    title: "Living without light in rural Cambodia",
+    href: "https://www.youtube.com/watch?v=eYY3rfFNL0A&list=PL_taAHeAFGjTbbBwS5x0JDoeyFhmXPbLq",
+    description:
+      "Most villages in the Cambodian countryside are not connected to electricity, leaving children unable to complete homework at night. This story follows children living in rural Chhloung district in Kratie province.",
+    image: {
+      src: "/assets/media-press-release/vids/04.png",
+      alt: "Child studying by lamp light",
+      width: 669,
+      height: 340,
+    },
+  },
+  {
+    title: "Youth livelihoods in Cambodia",
+    href: "https://www.youtube.com/watch?v=sZbOhUMKCpM&list=PL_taAHeAFGjTbbBwS5x0JDoeyFhmXPbLq&index=6",
+    description:
+      "With one in three Cambodians below the age of 24, opportunities for young people must be improved. ChildFund Cambodia is helping youth in Svay Rieng province gain skills through youth groups and vocational training.",
+    image: {
+      src: "/assets/media-press-release/vids/05.png",
+      alt: "Youth livelihoods in Cambodia video thumbnail",
+      width: 667,
+      height: 340,
+    },
+  },
+  {
+    title: "Wells make children well – World Water Day",
+    href: "https://www.youtube.com/watch?v=7FRylTIX9fg&list=PL_taAHeAFGjTbbBwS5x0JDoeyFhmXPbLq&index=5",
+    description:
+      "This video takes you on a journey to a remote rural community in Cambodia, where children and parents share their stories of life before and after a new ChildFund project brought clean water to their villages.",
+    image: {
+      src: "/assets/media-press-release/vids/06.png",
+      alt: "Children celebrating near a water pump",
+      width: 669,
+      height: 340,
+    },
+  },
+] as const;
+
 export const mission = {
   title: "Our Mission",
   text: "We partner to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights.",
