@@ -850,6 +850,73 @@ export const mediaPressReleaseVideos = [
   },
 ] as const;
 
+export const mediaPressReleasePublications = {
+  title: "Publications",
+  intro: "Annual Reports, Impact Assessment Reports and other documents",
+  topics: [
+    {
+      slug: "annual-reports",
+      title: "Annual Reports",
+      image: {
+        src: "/assets/media-press-release/publications/1-Annual-Reports-cover.jpg",
+        alt: "Annual Reports publication cover",
+        width: 275,
+        height: 390,
+      },
+    },
+    {
+      slug: "impact-assessment",
+      title: "Impact Assessment",
+      image: {
+        src: "/assets/media-press-release/publications/2-Impact-Ass-Report-Cover.jpg",
+        alt: "Impact Assessment publication cover",
+        width: 275,
+        height: 390,
+      },
+    },
+    {
+      slug: "child-rights-analysis",
+      title: "Child Rights Analysis",
+      image: {
+        src: "/assets/media-press-release/publications/3-CR-Situations-Analysis-Report.jpg",
+        alt: "Child Rights Analysis publication cover",
+        width: 275,
+        height: 390,
+      },
+    },
+    {
+      slug: "inside-our-community",
+      title: "Inside Our Community",
+      image: {
+        src: "/assets/media-press-release/publications/4-Inside-Our-Community.jpg",
+        alt: "Inside Our Community publication cover",
+        width: 275,
+        height: 390,
+      },
+    },
+    {
+      slug: "spotlight-briefs",
+      title: "Spotlight Briefs",
+      image: {
+        src: "/assets/media-press-release/publications/5-GPE-spotlight-report_Final_Eng_Page_01-275x390.jpg",
+        alt: "Spotlight Briefs publication cover",
+        width: 275,
+        height: 390,
+      },
+    },
+    {
+      slug: "resource-materials",
+      title: "Resource Materials",
+      image: {
+        src: "/assets/media-press-release/publications/6-main-cover-275x390.jpg",
+        alt: "Resource Materials publication cover",
+        width: 275,
+        height: 390,
+      },
+    },
+  ],
+} as const;
+
 export const mission = {
   title: "Our Mission",
   text: "We partner to create community and systems change which enables vulnerable children and young people, in all their diversity, to assert and realise their rights.",
