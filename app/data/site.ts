@@ -27,7 +27,7 @@ export const navigationLinks = [
     href: "#stories",
     items: [
       { label: "Media Press Release", href: "/media-press-release" },
-      { label: "Annual Reports", href: "/annual-reports" },
+      // { label: "Annual Reports", href: "/annual-reports" },
       { label: "Our Story", href: "/stories" },
     ],
   },
