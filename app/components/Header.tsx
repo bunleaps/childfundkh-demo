@@ -10,12 +10,17 @@ export function Header() {
   const pathname = usePathname();
   const hasLightGreenHeader =
     pathname === "/about-us/our-partners-collaborators";
+  const hasOverlayHeader = pathname.startsWith("/stories/");
 
   return (
     <header
-      className="font-block text-white"
+      className={`font-block z-50 text-white ${
+        hasOverlayHeader ? "absolute inset-x-0 top-0" : "relative"
+      }`}
       style={{
-        backgroundColor: hasLightGreenHeader
+        backgroundColor: hasOverlayHeader
+          ? "transparent"
+          : hasLightGreenHeader
           ? brandColors.lightGreen
           : brandColors.darkGreen,
       }}

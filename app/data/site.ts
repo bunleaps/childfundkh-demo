@@ -863,6 +863,48 @@ export const mediaPressReleasePublications = {
         width: 275,
         height: 390,
       },
+      documents: [
+        {
+          title: "Annual Reports 2023-2024",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/1-Annual-Reports-cover.jpg",
+            alt: "Annual Reports 2023-2024 cover",
+            width: 275,
+            height: 390,
+          },
+        },
+        {
+          title: "Annual Reports 2022-2023",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/1-Annual-Reports-cover.jpg",
+            alt: "Annual Reports 2022-2023 cover",
+            width: 275,
+            height: 390,
+          },
+        },
+        {
+          title: "Annual Reports 2021-2022",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/1-Annual-Reports-cover.jpg",
+            alt: "Annual Reports 2021-2022 cover",
+            width: 275,
+            height: 390,
+          },
+        },
+        {
+          title: "Annual Reports 2020-2021",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/1-Annual-Reports-cover.jpg",
+            alt: "Annual Reports 2020-2021 cover",
+            width: 275,
+            height: 390,
+          },
+        },
+      ],
     },
     {
       slug: "impact-assessment",
@@ -873,6 +915,18 @@ export const mediaPressReleasePublications = {
         width: 275,
         height: 390,
       },
+      documents: [
+        {
+          title: "Impact Assessment Reports",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/2-Impact-Ass-Report-Cover.jpg",
+            alt: "Impact Assessment Reports cover",
+            width: 275,
+            height: 390,
+          },
+        },
+      ],
     },
     {
       slug: "child-rights-analysis",
@@ -883,6 +937,18 @@ export const mediaPressReleasePublications = {
         width: 275,
         height: 390,
       },
+      documents: [
+        {
+          title: "Child Rights Analysis",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/3-CR-Situations-Analysis-Report.jpg",
+            alt: "Child Rights Analysis cover",
+            width: 275,
+            height: 390,
+          },
+        },
+      ],
     },
     {
       slug: "inside-our-community",
@@ -893,6 +959,18 @@ export const mediaPressReleasePublications = {
         width: 275,
         height: 390,
       },
+      documents: [
+        {
+          title: "Inside Our Community",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/4-Inside-Our-Community.jpg",
+            alt: "Inside Our Community cover",
+            width: 275,
+            height: 390,
+          },
+        },
+      ],
     },
     {
       slug: "spotlight-briefs",
@@ -903,6 +981,18 @@ export const mediaPressReleasePublications = {
         width: 275,
         height: 390,
       },
+      documents: [
+        {
+          title: "Spotlight Briefs",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/5-GPE-spotlight-report_Final_Eng_Page_01-275x390.jpg",
+            alt: "Spotlight Briefs cover",
+            width: 275,
+            height: 390,
+          },
+        },
+      ],
     },
     {
       slug: "resource-materials",
@@ -912,6 +1002,55 @@ export const mediaPressReleasePublications = {
         alt: "Resource Materials publication cover",
         width: 275,
         height: 390,
+      },
+      documents: [
+        {
+          title: "Resource Materials",
+          href: "#",
+          image: {
+            src: "/assets/media-press-release/publications/6-main-cover-275x390.jpg",
+            alt: "Resource Materials cover",
+            width: 275,
+            height: 390,
+          },
+        },
+      ],
+    },
+  ],
+} as const;
+
+export const mediaPressReleaseMediaReleases = {
+  title: "Media Releases",
+  intro: "Public announcements from ChildFund Cambodia",
+  items: [
+    {
+      title: "ChildFund and KOICA Joining Forces (KHM)",
+      href: "#",
+      image: {
+        src: "/assets/media-press-release/media-release/Group 5.png",
+        alt: "ChildFund and KOICA media release document",
+        width: 278,
+        height: 344,
+      },
+    },
+    {
+      title: "ChildFund and EDUCO Joining Forces (KHM)",
+      href: "#",
+      image: {
+        src: "/assets/media-press-release/media-release/Group 3.png",
+        alt: "ChildFund and EDUCO media release document",
+        width: 278,
+        height: 344,
+      },
+    },
+    {
+      title: "New Office Opening in Battambang (KHM)",
+      href: "#",
+      image: {
+        src: "/assets/media-press-release/media-release/Group 4.png",
+        alt: "New Office Opening in Battambang media release document",
+        width: 280,
+        height: 345,
       },
     },
   ],
@@ -973,14 +1112,16 @@ export const values = {
 export const stories = [
   {
     slug: "learning-with-confidence",
-    title: "Learning With Confidence",
+    title: "How ChildFund is using technology to improve rural education",
     brief:
-      "Children gain confidence through practical learning tools, supportive classrooms, and programs that help them stay curious.",
+      "A multi-year education project to improve school environments and strengthen teaching skills is helping children learn with confidence.",
+    date: "04 September 2021",
+    source: "Pisay Khum",
     image: {
-      src: "/assets/homepage/stories/01.png",
-      alt: "Children reading a learning booklet",
-      width: 665,
-      height: 435,
+      src: "/assets/stories/hero.png",
+      alt: "Children using a tablet in class",
+      width: 635,
+      height: 606,
     },
     body: [
       "Across Cambodia, children learn best when they have supportive adults, useful tools, and safe spaces where curiosity is encouraged.",
@@ -989,9 +1130,11 @@ export const stories = [
   },
   {
     slug: "science-opens-doors",
-    title: "Science Opens Doors",
+    title: "New Generation School for rural pupils",
     brief:
-      "Hands-on activities help young people explore new skills, ask better questions, and imagine new possibilities.",
+      "ChildFund worked in a remote community in Svay Rieng to build a New Generation School, a first step toward stronger rural learning.",
+    date: "02 September 2021",
+    source: "Pisay Khum",
     image: {
       src: "/assets/homepage/stories/02.png",
       alt: "Children using a microscope in class",
@@ -1004,26 +1147,123 @@ export const stories = [
     ],
   },
   {
-    slug: "safe-schools-stronger-futures",
-    title: "Safe Schools, Stronger Futures",
+    slug: "samoeun-is-striving-for-equality-in-education",
+    title: "Samoeun is striving for equality in education",
     brief:
-      "Child-friendly schools create reliable places for children to learn, connect, and grow with their peers.",
+      "In Cambodia, many girls and young women are restricted from pursuing higher education because of social gender norms.",
+    date: "07 March 2022",
+    source: "",
     image: {
-      src: "/assets/homepage/stories/03.png",
-      alt: "Students standing outside a school building",
+      src: "/assets/homepage/stories/05.png",
+      alt: "Samoeun and preschool students in front of a school building",
       width: 665,
       height: 435,
     },
     body: [
-      "Schools are more than buildings. They are community anchors where children can learn, play, and feel part of something stable.",
-      "When communities invest in safe and inclusive learning environments, children have a stronger foundation for the future.",
+      "Samoeun is a 28-year-old woman working tirelessly to encourage young women to chase higher education and achieve their dreams.",
+      "Her work with preschool teachers and parents is helping more children access early education in rural Cambodia.",
     ],
+    detail: {
+      heroCaption:
+        "Samoeun and her preschool students in front of the new built preschool supported by ChildFund.",
+      intro: [
+        "In Cambodia, many girls and young women are restricted from pursuing higher education because of social gender norms. Parents are often concerned that if their daughters lived away from home to study, they would be distracted or face abuse from men.",
+        "Samoeun is a 28-year-old woman working tirelessly to change this social norm and is encouraging young women to chase higher education and achieve their dreams.",
+        "Samoeun comes from a rural community in the Kratie Province and is part of the Mil ethnic group, a minority in the region. As a child, she dreamt of being a teacher, so she enrolled herself at a secondary school 80km from her home. Samoeun lived with her older sister while attending the school. But when their mother became ill, Samoeun was forced to return home only having completed the ninth grade.",
+      ],
+      blocks: [
+        {
+          type: "image",
+          image: {
+            src: "/assets/homepage/stories/05.png",
+            alt: "Samoeun standing with preschool students",
+            width: 665,
+            height: 435,
+          },
+          caption:
+            "Samoeun continues to encourage girls and young women to pursue education.",
+        },
+        {
+          type: "paragraphs",
+          paragraphs: [
+            "She was devastated to have to put her dreams of becoming a teacher on hold. She went to work selling fried bananas and had plans to move to the city and find a job as a garment worker to support her family.",
+          ],
+        },
+        {
+          type: "quote",
+          align: "left",
+          text: "If I couldn’t achieve my own study goals, I wanted my youngest sister to be able to study at a higher level than I could, so I needed to make money to support her.",
+        },
+        {
+          type: "paragraphs",
+          paragraphs: [
+            "Before she moved to the city, she saw an advertisement for ChildFund Cambodia’s program training preschool teachers in her neighbourhood. Naturally, she leapt at the opportunity. “I was then chosen through a series of steps. I was so glad to be able to teach and earn money. I could make a living and care for my mother in my hometown.”",
+            "ChildFund supported Samoeun and 20 other volunteers with the necessary training so that they could become government-recognised teachers. Through this process she became a mentor to other teachers in her community. She also advocates to her peers in the Mil ethnic group to send their daughters to school and support them in achieving a higher level of education – this starts with preschool.",
+            "“Previously, people did not appreciate preschool. With the help of ChildFund, we ran several campaigns to educate parents about the value of preschool for their children,” said Samoeun.",
+            "ChildFund also built a new preschool in her community. Between this and the education sessions, more parents are sending their children to preschool.",
+          ],
+        },
+        {
+          type: "image",
+          image: {
+            src: "/assets/what-we-do/02.png",
+            alt: "A mother feeding children at home",
+            width: 1050,
+            height: 650,
+          },
+          caption: "Sreypov, 31 & Channa, 5",
+        },
+        {
+          type: "quote",
+          align: "right",
+          text: "I am delighted to see my children learn and grow while attending preschool, and it means I can do other duties while my children are in school. I am happy to see the new pre-school building and so is my daughter.",
+          attribution: "Sreypov, one mother in the community",
+        },
+        {
+          type: "image",
+          image: {
+            src: "/assets/what-we-do/04.png",
+            alt: "A young student participating in a learning activity",
+            width: 1050,
+            height: 650,
+          },
+          caption: "Yuri, 3 years old",
+        },
+        {
+          type: "quote",
+          align: "left",
+          text: "I feel like I’m having a lot of fun and learning new things from my cute instructor.",
+          attribution: "Yuri, a 5-year-old girl engaged in her class",
+        },
+        {
+          type: "paragraphs",
+          paragraphs: [
+            "Samoeun’s years of effort has meant that there has been progress. More girls in her town have gone on to study at a higher level in other provinces.",
+            "“You cannot underestimate your children, you have let them to fly like a bird,” said Samoeun when asked why community members should allow their daughters to study away from home.",
+            "Samoeun smiles talking about what she has accomplished. “I never imagined I’d be able to achieve what I have.”",
+          ],
+        },
+        {
+          type: "image",
+          image: {
+            src: "/assets/homepage/stories/03.png",
+            alt: "Students taking part in a classroom learning activity",
+            width: 665,
+            height: 435,
+          },
+          caption:
+            "ChildFund is working with local organisations to train preschool teachers and build the necessary facilities so children can access preschool education in rural parts of Cambodia.",
+        },
+      ],
+    },
   },
   {
     slug: "health-and-protection",
-    title: "Health And Protection",
+    title: "Thanks to Korean sponsors for sharing the beautiful face masks",
     brief:
-      "Programs that support wellbeing help children stay safe, informed, and prepared for everyday challenges.",
+      "More than 50 face masks were shared by Korean sponsors to their sponsored child during the pandemic.",
+    date: "22 February 2021",
+    source: "ChildFund Cambodia",
     image: {
       src: "/assets/homepage/stories/04.png",
       alt: "Child wearing a protective face mask",
@@ -1037,18 +1277,38 @@ export const stories = [
   },
   {
     slug: "community-joy",
-    title: "Community Joy",
+    title: "A loud and clear community voice for development",
     brief:
-      "Children thrive when families, schools, and local partners work together around shared hopes.",
+      "Poor governance and the limited resources of local authorities to plan, implement, and manage projects can affect children.",
+    date: "25 January 2021",
+    source: "Pisay Khum",
     image: {
-      src: "/assets/homepage/stories/05.png",
-      alt: "Group of smiling children outside a school",
+      src: "/assets/homepage/stories/03.png",
+      alt: "Students outside a school building",
       width: 665,
       height: 435,
     },
     body: [
       "Lasting change grows from relationships between children, families, schools, partners, and local leaders.",
       "This story celebrates the joy and energy that appear when communities create space for every child to participate.",
+    ],
+  },
+  {
+    slug: "protecting-children-from-covid-19",
+    title: "Protecting children from COVID-19 and the crisis' impact",
+    brief:
+      "The COVID-19 pandemic has had severe consequences on many working poor families in Cambodia, increasing pressure on children.",
+    date: "25 January 2021",
+    source: "ChildFund Cambodia",
+    image: {
+      src: "/assets/homepage/stories/04.png",
+      alt: "Child wearing a face mask outdoors",
+      width: 665,
+      height: 435,
+    },
+    body: [
+      "When families face crisis, children need reliable information, supportive adults, and systems that keep them protected.",
+      "ChildFund Cambodia works with communities and partners to help children stay safe and connected during difficult periods.",
     ],
   },
 ] as const;
@@ -1109,6 +1369,103 @@ export const supporters = {
   ],
 } as const;
 
+export const contactPage = {
+  metadata: {
+    title: "Contact Us | ChildFund Cambodia",
+    description: "Get in touch with ChildFund Cambodia.",
+  },
+  hero: {
+    title: ["Contact", "Us"],
+  },
+  getInTouch: {
+    title: "Get In Touch",
+    intro: "Send us a message and we'll get back to you shortly.",
+    details: [
+      {
+        label: "Call Us",
+        value: "+855 (0) 23 997 113",
+        href: "tel:+85523997113",
+        type: "phone",
+      },
+      {
+        label: "Email",
+        value: "info@childfund.org.kh",
+        href: "mailto:info@childfund.org.kh",
+        type: "email",
+      },
+      {
+        label: "Location",
+        value: "#30, Street 228, Sangkat Chaktomuk, Khan Daun Penh, Cambodia",
+        href: "https://www.google.com/maps/search/?api=1&query=ChildFund%20Cambodia%20Phnom%20Penh",
+        type: "location",
+      },
+      {
+        label: "Working Hours",
+        value: "Monday - Friday 7:30AM - 12:00AM, 1:30PM - 17:00PM",
+        href: "#contact-form",
+        type: "hours",
+      },
+    ],
+    socials: [
+      { label: "YouTube", href: "https://www.youtube.com/", type: "youtube" },
+      {
+        label: "Facebook",
+        href: "https://www.facebook.com/",
+        type: "facebook",
+      },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/",
+        type: "linkedin",
+      },
+    ],
+  },
+  form: {
+    id: "contact-form",
+    action: "mailto:info@childfund.org.kh",
+    fields: [
+      { label: "First Name", id: "first-name", type: "text" },
+      { label: "Last Name", id: "last-name", type: "text" },
+      { label: "Email", id: "email", type: "email" },
+      { label: "Phone Number", id: "phone", type: "tel" },
+    ],
+    address: { label: "Address", id: "address", type: "text" },
+    message: { label: "Message", id: "message" },
+    submitLabel: "Submit",
+  },
+  map: {
+    src: "https://www.google.com/maps?q=ChildFund%20Cambodia%20Phnom%20Penh&output=embed",
+    title: "ChildFund Cambodia location map",
+  },
+  faqs: {
+    title: ["Frequently", "Asked Questions"],
+    intro:
+      "If you need help, we have a list of frequently asked questions and answers. We are still happy to answer queries beyond these.",
+    items: [
+      {
+        question: "Who is ChildFund Cambodia?",
+        answer:
+          "ChildFund Cambodia is the representative office of ChildFund Australia. ChildFund began working in Cambodia in 2007, and works in partnership with children, their communities and local institutions to create lasting change, respond to humanitarian emergencies and promote children's rights.",
+      },
+      {
+        question: "Who is ChildFund Australia?",
+        answer:
+          "ChildFund Australia is an independent international development organisation and a member of the ChildFund Alliance.",
+      },
+      {
+        question: "Who is ChildFund Alliance?",
+        answer:
+          "ChildFund Alliance is a global network of child-focused development organisations working to help children and young people realise their rights.",
+      },
+      {
+        question: "How ChildFund work?",
+        answer:
+          "ChildFund works with local partners, communities and government institutions to strengthen systems that help children stay safe, educated and supported.",
+      },
+    ],
+  },
+} as const;
+
 export const contact = {
   message:
     "ChildFund has zero tolerance to all forms of abuse and violence including fraud, corruption and any misconduct by staff and partners. If you have feedback about our program activities or partners, please contact us on:",
@@ -1129,5 +1486,111 @@ export const contact = {
     alt: "",
     width: 4096,
     height: 1366,
+  },
+} as const;
+
+export const opportunityPage = {
+  metadata: {
+    title: "Career Opportunity | ChildFund Cambodia",
+    description:
+      "Explore current career opportunities with ChildFund Cambodia.",
+  },
+  hero: {
+    title: {
+      first: "Career/",
+      highlight: "Opportunity",
+    },
+    image: {
+      src: "/assets/opportunities/image.png",
+      alt: "Children wearing ChildFund face masks",
+      width: 665,
+      height: 435,
+    },
+  },
+  intro: {
+    title: "Join Our Team!",
+    text: "Thanks for checking out our job openings. See something that interests you? Apply here.",
+  },
+  jobs: [
+    {
+      slug: "baseline-survey-egma-easy-to-learn-phase-iii",
+      title:
+        "Baseline Survey on Early Grade Mathematics (EGMA) of Easy To Learn Phase III project",
+      location: "Kratie",
+      position: "Progress Consultant",
+      deadline: "11 June 2026",
+      description: [
+        "The consultant responsibilities will be to develop and propose the baseline study for a math assessment schedule and plan, in consulting with the ChildFund Cambodia field team and the KAFDOC team responsible for project KH05-EYH in Chhloung district, Kratie province.",
+        "Review relevant secondary data and coordinate with ChildFund Cambodia and local partners to prepare, test, and finalize data collection tools in line with project needs.",
+        "Conduct the baseline data collection, analysis, and reporting process while ensuring child safeguarding, privacy, and ethical standards are followed throughout the assignment.",
+      ],
+      scope: [
+        "Review project documents and finalize the baseline survey methodology.",
+        "Coordinate with ChildFund Cambodia, KAFDOC, schools, and relevant local authorities.",
+        "Train enumerators and supervise data collection in target communities.",
+        "Analyze survey data and prepare a final baseline report with recommendations.",
+      ],
+      criteria: [
+        "Advanced knowledge in primary education, mathematics assessment, or education research.",
+        "Experience designing EGMA or similar learning assessment tools.",
+        "Strong analytical, facilitation, and report-writing skills.",
+        "Experience working with NGOs, local partners, and government stakeholders in Cambodia.",
+      ],
+      applyLabel: "Apply for this job",
+    },
+  ],
+  application: {
+    sidebarCta: "View Job Description",
+    sections: [
+      {
+        title: "Applicant Details",
+        fields: [
+          {
+            label: "First Name",
+            id: "first-name",
+            type: "text",
+            width: "half",
+          },
+          { label: "Last Name", id: "last-name", type: "text", width: "half" },
+          { label: "Email", id: "email", type: "email", width: "full" },
+          { label: "Phone", id: "phone", type: "tel", width: "half" },
+          { label: "Address", id: "address", type: "text", width: "full" },
+          { label: "City", id: "city", type: "text", width: "half" },
+          { label: "Province", id: "province", type: "text", width: "half" },
+          { label: "Country", id: "country", type: "text", width: "half" },
+        ],
+      },
+      {
+        title: "Resume",
+        fields: [
+          { label: "Choose File", id: "resume", type: "file", width: "half" },
+          {
+            label: "Date Available",
+            id: "date-available",
+            type: "date",
+            width: "half",
+          },
+          {
+            label: "Desired Pay",
+            id: "desired-pay",
+            type: "text",
+            width: "half",
+          },
+        ],
+      },
+      {
+        title: "Links",
+        fields: [
+          {
+            label: "Website, Blog or Portfolio",
+            id: "portfolio",
+            type: "url",
+            width: "full",
+          },
+          { label: "LinkedIn URL", id: "linkedin", type: "url", width: "full" },
+        ],
+      },
+    ],
+    submitLabel: "Submit Application",
   },
 } as const;

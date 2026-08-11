@@ -1,5 +1,6 @@
 import React from "react";
 import { FeaturedVideosSection } from "@/app/components/media-press-release/FeaturedVideosSection";
+import { MediaReleasesSection } from "@/app/components/media-press-release/MediaReleasesSection";
 import { MediaPressReleaseHero } from "@/app/components/media-press-release/MediaPressReleaseHero";
 import { PublicationsSection } from "@/app/components/media-press-release/PublicationsSection";
 import { ContactSection } from "@/app/components/ContactSection";
@@ -11,7 +12,7 @@ export default function MediaPressReleasePage() {
       <MediaPressReleaseHero />
       <FeaturedVideosSection />
       <PublicationsSection />
-      {/*Media Release -- need to be done but later after assets is done*/}
+      <MediaReleasesSection />
       <ContactSection backgroundColor={brandColors.darkGreen} />
     </>
   );
