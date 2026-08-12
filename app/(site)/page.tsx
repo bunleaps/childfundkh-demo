@@ -1,23 +1,32 @@
-import { ContactSection } from "../components/ContactSection";
-import { HeroSection } from "../components/homepage/HeroSection";
-import { MissionSection } from "../components/homepage/MissionSection";
-import { OurStoriesSection } from "../components/homepage/OurStoriesSection";
-import { QuoteSection } from "../components/homepage/QuoteSection";
-import { SupportersSection } from "../components/homepage/SupportersSection";
-import { ValuesSection } from "../components/homepage/ValuesSection";
-import { VisionSection } from "../components/homepage/VisionSection";
+import type { Metadata } from "next";
+import { SanityHomepageSections } from "../components/sanity/SanityHomepageSections";
+import { client } from "../../sanity/lib/client";
+import { HOME_PAGE_QUERY } from "../../sanity/lib/queries";
 
-export default function Home() {
-  return (
-    <>
-      <HeroSection />
-      <QuoteSection />
-      <VisionSection />
-      <MissionSection />
-      <ValuesSection />
-      <OurStoriesSection />
-      <SupportersSection />
-      <ContactSection />
-    </>
-  );
+export const dynamic = "force-dynamic";
+
+async function getHomePage() {
+  try {
+    return await client.withConfig({ useCdn: false }).fetch(HOME_PAGE_QUERY);
+  } catch (error) {
+    console.error("Failed to load Sanity homepage", error);
+    return null;
+  }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getHomePage();
+
+  return {
+    title: page?.seo?.title || page?.title || "ChildFund Cambodia",
+    description:
+      page?.seo?.description ||
+      "ChildFund Cambodia works with communities and partners to help children and young people realise their rights.",
+  };
+}
+
+export default async function Home() {
+  const page = await getHomePage();
+
+  return <SanityHomepageSections sections={page?.sections} />;
 }

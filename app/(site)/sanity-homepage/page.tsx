@@ -8,8 +8,19 @@ export const metadata: Metadata = {
   description: "Sanity-powered homepage comparison for ChildFund Cambodia.",
 };
 
+export const dynamic = "force-dynamic";
+
+async function getHomePage() {
+  try {
+    return await client.withConfig({ useCdn: false }).fetch(HOME_PAGE_QUERY);
+  } catch (error) {
+    console.error("Failed to load Sanity homepage comparison", error);
+    return null;
+  }
+}
+
 export default async function SanityHomepage() {
-  const page = await client.withConfig({ useCdn: false }).fetch(HOME_PAGE_QUERY);
+  const page = await getHomePage();
 
   return <SanityHomepageSections sections={page?.sections} />;
 }

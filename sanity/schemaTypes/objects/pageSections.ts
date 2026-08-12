@@ -29,6 +29,35 @@ const backgroundColorField = defineField({
   },
 })
 
+const pillVariantField = defineField({
+  name: 'variant',
+  title: 'Color',
+  type: 'string',
+  initialValue: 'green',
+  options: {
+    list: [
+      {title: 'Green', value: 'green'},
+      {title: 'Cream', value: 'cream'},
+    ],
+    layout: 'radio',
+  },
+})
+
+const educationVariantField = defineField({
+  name: 'variant',
+  title: 'Color',
+  type: 'string',
+  initialValue: 'lightGreen',
+  options: {
+    list: [
+      {title: 'Light green', value: 'lightGreen'},
+      {title: 'Red', value: 'red'},
+      {title: 'Neon green', value: 'neon'},
+    ],
+    layout: 'radio',
+  },
+})
+
 export const pageSections = defineType({
   name: 'pageSections',
   title: 'Page sections',
@@ -410,6 +439,451 @@ export const pageSections = defineType({
           return {
             title: 'Homepage contact CTA',
             subtitle: message || `${channelCount || 0} channels`,
+            media,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoHero',
+      title: 'What We Do hero',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'highlight',
+          type: 'string',
+          description: 'Optional word or line to emphasize in neon green.',
+        }),
+        defineField({
+          name: 'image',
+          type: 'imageWithAlt',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          lineCount: 'titleLines.length',
+          media: 'image',
+        },
+        prepare({title, lineCount, media}) {
+          return {
+            title: 'What We Do hero',
+            subtitle: title || `${lineCount || 0} title lines`,
+            media,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoEducationQuote',
+      title: 'What We Do education quote',
+      type: 'object',
+      icon: TextIcon,
+      fields: [
+        defineField({
+          name: 'label',
+          type: 'string',
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 4,
+          validation: (rule) => rule.required(),
+        }),
+      ],
+      preview: {
+        select: {
+          label: 'label',
+          text: 'text',
+        },
+        prepare({label, text}) {
+          return {
+            title: label || 'What We Do education quote',
+            subtitle: text,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoEducationCarousel',
+      title: 'What We Do education carousel',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'background',
+          title: 'Background image (old)',
+          type: 'imageWithAlt',
+          deprecated: {
+            reason: 'Set a background image on each carousel item instead.',
+          },
+          readOnly: true,
+          hidden: ({value}) => value === undefined,
+          initialValue: undefined,
+        }),
+        defineField({
+          name: 'items',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'number',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'title',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'description',
+                  type: 'text',
+                  rows: 3,
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'background',
+                  title: 'Background image',
+                  type: 'imageWithAlt',
+                  description: 'Shown behind this item when it is active.',
+                }),
+                educationVariantField,
+              ],
+              preview: {
+                select: {
+                  number: 'number',
+                  title: 'title',
+                  variant: 'variant',
+                  media: 'background',
+                },
+                prepare({number, title, variant, media}) {
+                  return {
+                    title: [number, title].filter(Boolean).join('. ') || 'Education item',
+                    subtitle: variant,
+                    media,
+                  }
+                },
+              },
+            }),
+          ],
+          validation: (rule) => rule.min(1).required(),
+        }),
+      ],
+      preview: {
+        select: {
+          itemCount: 'items.length',
+          media: 'background',
+        },
+        prepare({itemCount, media}) {
+          return {
+            title: 'What We Do education carousel',
+            subtitle: `${itemCount || 0} items`,
+            media,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoSplitStatement',
+      title: 'What We Do split statement',
+      type: 'object',
+      icon: TextIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 4,
+          validation: (rule) => rule.required(),
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          text: 'text',
+        },
+        prepare({title, text}) {
+          return {
+            title: title || 'What We Do split statement',
+            subtitle: text,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoImagePills',
+      title: 'What We Do image with program pills',
+      type: 'object',
+      icon: ImagesIcon,
+      fields: [
+        defineField({
+          name: 'image',
+          type: 'imageWithAlt',
+        }),
+        defineField({
+          name: 'items',
+          title: 'Program pills',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'label',
+                  type: 'text',
+                  rows: 2,
+                  validation: (rule) => rule.required(),
+                }),
+                pillVariantField,
+              ],
+              preview: {
+                select: {
+                  title: 'label',
+                  subtitle: 'variant',
+                },
+                prepare({title, subtitle}) {
+                  return {title: title || 'Program pill', subtitle}
+                },
+              },
+            }),
+          ],
+          validation: (rule) => rule.min(1).required(),
+        }),
+      ],
+      preview: {
+        select: {
+          itemCount: 'items.length',
+          media: 'image',
+        },
+        prepare({itemCount, media}) {
+          return {
+            title: 'What We Do image with program pills',
+            subtitle: `${itemCount || 0} pills`,
+            media,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoHealth',
+      title: 'What We Do health',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        titleField,
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 3,
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'cards',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'title',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'icon',
+                  type: 'imageWithAlt',
+                }),
+              ],
+              preview: {
+                select: {
+                  title: 'title',
+                  media: 'icon',
+                },
+                prepare({title, media}) {
+                  return {title: title || 'Health card', media}
+                },
+              },
+            }),
+          ],
+          validation: (rule) => rule.min(1),
+        }),
+        defineField({
+          name: 'image',
+          type: 'imageWithAlt',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'title',
+          cardCount: 'cards.length',
+          media: 'image',
+        },
+        prepare({title, cardCount, media}) {
+          return {
+            title: title || 'What We Do health',
+            subtitle: `${cardCount || 0} cards`,
+            media,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoImageQuote',
+      title: 'What We Do image quote',
+      type: 'object',
+      icon: ImagesIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 4,
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'background',
+          title: 'Background image',
+          type: 'imageWithAlt',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          text: 'text',
+          media: 'background',
+        },
+        prepare({title, text, media}) {
+          return {
+            title: title || 'What We Do image quote',
+            subtitle: text,
+            media,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoPillList',
+      title: 'What We Do pill list',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'items',
+          title: 'Program pills',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'label',
+                  type: 'text',
+                  rows: 2,
+                  validation: (rule) => rule.required(),
+                }),
+                pillVariantField,
+                defineField({
+                  name: 'wide',
+                  title: 'Full width',
+                  type: 'boolean',
+                  initialValue: false,
+                }),
+              ],
+              preview: {
+                select: {
+                  title: 'label',
+                  variant: 'variant',
+                  wide: 'wide',
+                },
+                prepare({title, variant, wide}) {
+                  return {
+                    title: title || 'Program pill',
+                    subtitle: wide ? `${variant || 'green'} - full width` : variant,
+                  }
+                },
+              },
+            }),
+          ],
+          validation: (rule) => rule.min(1).required(),
+        }),
+      ],
+      preview: {
+        select: {
+          itemCount: 'items.length',
+        },
+        prepare({itemCount}) {
+          return {
+            title: 'What We Do pill list',
+            subtitle: `${itemCount || 0} pills`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whatWeDoSocialLearning',
+      title: 'What We Do social learning',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 4,
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'image',
+          type: 'imageWithAlt',
+        }),
+        defineField({
+          name: 'programs',
+          title: 'Program pills',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1),
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          programCount: 'programs.length',
+          media: 'image',
+        },
+        prepare({title, programCount, media}) {
+          return {
+            title: title || 'What We Do social learning',
+            subtitle: `${programCount || 0} programs`,
             media,
           }
         },

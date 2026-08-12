@@ -21,7 +21,49 @@ export const HOME_PAGE_QUERY = defineQuery(`
       graphic{${imageFields}},
       items[]{
         ...,
-        icon{${imageFields}}
+        icon{${imageFields}},
+        image{${imageFields}},
+        background{${imageFields}}
+      },
+      cards[]{
+        ...,
+        icon{${imageFields}},
+        image{${imageFields}}
+      },
+      logos[]{${imageFields}},
+      stories[]->{
+        _id,
+        title,
+        "slug": slug.current,
+        excerpt,
+        publishedAt,
+        featuredImage{${imageFields}}
+      }
+    }
+  }
+`)
+
+export const WHAT_WE_DO_PAGE_QUERY = defineQuery(`
+  *[_type == "page" && (_id == "whatWeDoPage" || template == "whatWeDo" || slug.current == "what-we-do")][0]{
+    _id,
+    title,
+    template,
+    seo,
+    sections[]{
+      ...,
+      image{${imageFields}},
+      background{${imageFields}},
+      graphic{${imageFields}},
+      items[]{
+        ...,
+        icon{${imageFields}},
+        image{${imageFields}},
+        background{${imageFields}}
+      },
+      cards[]{
+        ...,
+        icon{${imageFields}},
+        image{${imageFields}}
       },
       logos[]{${imageFields}},
       stories[]->{
