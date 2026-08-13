@@ -26,6 +26,7 @@ export const page = defineType({
         list: [
           {title: 'Homepage', value: 'home'},
           {title: 'What We Do', value: 'whatWeDo'},
+          {title: 'Where We Work', value: 'whereWeWork'},
           {title: 'About page', value: 'about'},
           {title: 'Contact page', value: 'contact'},
           {title: 'Generic page', value: 'generic'},
@@ -44,6 +45,7 @@ export const page = defineType({
       const templateLabels: Record<string, string> = {
         home: 'Homepage',
         whatWeDo: 'What We Do',
+        whereWeWork: 'Where We Work',
         about: 'About page',
         contact: 'Contact page',
         generic: 'Generic page',

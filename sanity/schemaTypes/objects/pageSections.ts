@@ -890,6 +890,501 @@ export const pageSections = defineType({
       },
     }),
     defineArrayMember({
+      name: 'contactHero',
+      title: 'Contact hero',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'highlight',
+          type: 'string',
+          description: 'Optional word or line to emphasize in neon green.',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          lineCount: 'titleLines.length',
+        },
+        prepare({title, lineCount}) {
+          return {
+            title: 'Contact hero',
+            subtitle: title || `${lineCount || 0} title lines`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'contactDetailsForm',
+      title: 'Contact details and form',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        titleField,
+        introField,
+        defineField({
+          name: 'details',
+          title: 'Contact details',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'type',
+                  type: 'string',
+                  options: {
+                    list: [
+                      {title: 'Phone', value: 'phone'},
+                      {title: 'Email', value: 'email'},
+                      {title: 'Location', value: 'location'},
+                      {title: 'Working hours', value: 'hours'},
+                    ],
+                    layout: 'radio',
+                  },
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'label',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'value',
+                  type: 'text',
+                  rows: 2,
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'href',
+                  title: 'URL, mailto:, tel:, or anchor',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+              ],
+              preview: {
+                select: {
+                  title: 'label',
+                  subtitle: 'value',
+                },
+                prepare({title, subtitle}) {
+                  return {title: title || 'Contact detail', subtitle}
+                },
+              },
+            }),
+          ],
+          validation: (rule) => rule.min(1),
+        }),
+        defineField({
+          name: 'socials',
+          title: 'Social links',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'type',
+                  type: 'string',
+                  options: {
+                    list: [
+                      {title: 'YouTube', value: 'youtube'},
+                      {title: 'Facebook', value: 'facebook'},
+                      {title: 'LinkedIn', value: 'linkedin'},
+                    ],
+                    layout: 'radio',
+                  },
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'label',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'href',
+                  title: 'URL',
+                  type: 'url',
+                  validation: (rule) => rule.required(),
+                }),
+              ],
+              preview: {
+                select: {
+                  title: 'label',
+                  subtitle: 'href',
+                },
+              },
+            }),
+          ],
+        }),
+        defineField({
+          name: 'form',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'id',
+              title: 'Form ID',
+              type: 'string',
+              initialValue: 'contact-form',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'action',
+              title: 'Submit action',
+              type: 'string',
+              description: 'Use a mailto: address or a future API endpoint.',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'fields',
+              title: 'Short fields',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  fields: [
+                    defineField({
+                      name: 'label',
+                      type: 'string',
+                      validation: (rule) => rule.required(),
+                    }),
+                    defineField({
+                      name: 'id',
+                      type: 'string',
+                      validation: (rule) => rule.required(),
+                    }),
+                    defineField({
+                      name: 'type',
+                      type: 'string',
+                      initialValue: 'text',
+                      options: {
+                        list: [
+                          {title: 'Text', value: 'text'},
+                          {title: 'Email', value: 'email'},
+                          {title: 'Telephone', value: 'tel'},
+                        ],
+                        layout: 'radio',
+                      },
+                      validation: (rule) => rule.required(),
+                    }),
+                  ],
+                  preview: {
+                    select: {
+                      title: 'label',
+                      subtitle: 'type',
+                    },
+                  },
+                }),
+              ],
+              validation: (rule) => rule.min(1),
+            }),
+            defineField({
+              name: 'addressField',
+              title: 'Address field',
+              type: 'object',
+              fields: [
+                defineField({name: 'label', type: 'string', validation: (rule) => rule.required()}),
+                defineField({name: 'id', type: 'string', validation: (rule) => rule.required()}),
+                defineField({
+                  name: 'type',
+                  type: 'string',
+                  initialValue: 'text',
+                  options: {
+                    list: [
+                      {title: 'Text', value: 'text'},
+                      {title: 'Email', value: 'email'},
+                      {title: 'Telephone', value: 'tel'},
+                    ],
+                    layout: 'radio',
+                  },
+                  validation: (rule) => rule.required(),
+                }),
+              ],
+            }),
+            defineField({
+              name: 'messageField',
+              title: 'Message field',
+              type: 'object',
+              fields: [
+                defineField({name: 'label', type: 'string', validation: (rule) => rule.required()}),
+                defineField({name: 'id', type: 'string', validation: (rule) => rule.required()}),
+              ],
+            }),
+            defineField({
+              name: 'submitLabel',
+              type: 'string',
+              initialValue: 'Submit',
+              validation: (rule) => rule.required(),
+            }),
+          ],
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'title',
+          detailCount: 'details.length',
+        },
+        prepare({title, detailCount}) {
+          return {
+            title: title || 'Contact details and form',
+            subtitle: `${detailCount || 0} contact details`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'contactMap',
+      title: 'Contact map',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'src',
+          title: 'Map embed URL',
+          type: 'url',
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'title',
+          title: 'Accessible title',
+          type: 'string',
+          validation: (rule) => rule.required(),
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'title',
+          subtitle: 'src',
+        },
+        prepare({title, subtitle}) {
+          return {
+            title: title || 'Contact map',
+            subtitle,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'contactFaqs',
+      title: 'Contact FAQs',
+      type: 'object',
+      icon: TextIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        introField,
+        defineField({
+          name: 'faqs',
+          title: 'FAQs',
+          type: 'array',
+          of: [defineArrayMember({type: 'reference', to: [{type: 'faq'}]})],
+          validation: (rule) => rule.min(1),
+        }),
+        defineField({
+          name: 'items',
+          title: 'Inline FAQs',
+          description: 'Use only when this FAQ should not be reused elsewhere.',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'question',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'answer',
+                  type: 'text',
+                  rows: 4,
+                  validation: (rule) => rule.required(),
+                }),
+              ],
+              preview: {
+                select: {
+                  title: 'question',
+                  subtitle: 'answer',
+                },
+              },
+            }),
+          ],
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          faqCount: 'faqs.length',
+          inlineCount: 'items.length',
+        },
+        prepare({title, faqCount, inlineCount}) {
+          return {
+            title: title || 'Contact FAQs',
+            subtitle: `${faqCount || inlineCount || 0} FAQs`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whereWeWorkHero',
+      title: 'Where We Work hero',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'highlight',
+          type: 'string',
+          description: 'Optional word or line to emphasize in neon green.',
+        }),
+        defineField({
+          name: 'image',
+          title: 'Map image',
+          type: 'imageWithAlt',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          lineCount: 'titleLines.length',
+          media: 'image',
+        },
+        prepare({title, lineCount, media}) {
+          return {
+            title: 'Where We Work hero',
+            subtitle: title || `${lineCount || 0} title lines`,
+            media,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whereWeWorkOffices',
+      title: 'Where We Work offices',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        titleField,
+        introField,
+        defineField({
+          name: 'offices',
+          title: 'Offices to show',
+          type: 'array',
+          of: [defineArrayMember({type: 'reference', to: [{type: 'office'}]})],
+          validation: (rule) => rule.min(1),
+        }),
+        defineField({
+          name: 'contactBar',
+          title: 'Office contact bar',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'label',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'email',
+              type: 'string',
+              validation: (rule) => rule.email().required(),
+            }),
+            defineField({
+              name: 'website',
+              type: 'string',
+              description: 'Example: www.childfund.org.kh',
+              validation: (rule) => rule.required(),
+            }),
+          ],
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'title',
+          officeCount: 'offices.length',
+        },
+        prepare({title, officeCount}) {
+          return {
+            title: title || 'Where We Work offices',
+            subtitle: `${officeCount || 0} offices`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'whereWeWorkHistory',
+      title: 'Where We Work history',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        titleField,
+        defineField({
+          name: 'items',
+          title: 'History items',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'year',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'text',
+                  type: 'text',
+                  rows: 3,
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'image',
+                  type: 'imageWithAlt',
+                }),
+              ],
+              preview: {
+                select: {
+                  title: 'year',
+                  subtitle: 'text',
+                  media: 'image',
+                },
+              },
+            }),
+          ],
+          validation: (rule) => rule.min(1).required(),
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'title',
+          itemCount: 'items.length',
+        },
+        prepare({title, itemCount}) {
+          return {
+            title: title || 'Where We Work history',
+            subtitle: `${itemCount || 0} history items`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
       name: 'textSection',
       title: 'Text section',
       type: 'object',

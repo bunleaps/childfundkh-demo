@@ -45,6 +45,9 @@ export const structure: StructureResolver = (S) =>
                 .title('What We Do')
                 .child(S.document().schemaType('page').documentId('whatWeDoPage').title('What We Do')),
               S.listItem()
+                .title('Where We Work')
+                .child(S.document().schemaType('page').documentId('whereWeWorkPage').title('Where We Work')),
+              S.listItem()
                 .title('Contact')
                 .child(S.document().schemaType('page').documentId('contactPage').title('Contact')),
             ]),
