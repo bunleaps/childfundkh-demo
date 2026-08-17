@@ -183,3 +183,34 @@ export const WHERE_WE_WORK_PAGE_QUERY = defineQuery(`
     }
   }
 `)
+
+export const PUBLICATION_TOPIC_SLUGS_QUERY = defineQuery(`
+  *[_type == "publicationTopic" && defined(slug.current)]{
+    "slug": slug.current
+  }
+`)
+
+export const PUBLICATION_TOPIC_QUERY = defineQuery(`
+  *[_type == "publicationTopic" && slug.current == $slug][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    description,
+    coverImage{${imageFields}},
+    "publications": *[_type == "publication" && topic._ref == ^._id]
+      | order(publishedAt desc, title asc){
+        _id,
+        title,
+        publishedAt,
+        coverImage{${imageFields}},
+        "fileUrl": file.asset->url,
+        "externalUrl": externalUrl,
+        seo{
+          title,
+          description,
+          keywords,
+          image{${imageFields}}
+        }
+      }
+  }
+`)

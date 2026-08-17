@@ -4,6 +4,53 @@ import { notFound } from "next/navigation";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { ContactSection } from "@/app/components/ContactSection";
 import { brandColors, mediaPressReleasePublications } from "@/app/data/site";
+import { client } from "@/sanity/lib/client";
+import {
+  PUBLICATION_TOPIC_QUERY,
+  PUBLICATION_TOPIC_SLUGS_QUERY,
+} from "@/sanity/lib/queries";
+
+export const dynamic = "force-dynamic";
+
+type PublicationImage = {
+  src?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+};
+
+type SanityPublicationTopic = {
+  title?: string;
+  slug?: string;
+  description?: string;
+  coverImage?: PublicationImage;
+  publications?: {
+    _id?: string;
+    title?: string;
+    publishedAt?: string;
+    coverImage?: PublicationImage;
+    fileUrl?: string;
+    externalUrl?: string;
+  }[];
+};
+
+type PublicationDocument = {
+  id: string;
+  title: string;
+  href: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+};
+
+type PublicationTopic = {
+  title: string;
+  description?: string;
+  documents: PublicationDocument[];
+};
 
 function splitTopicTitle(title: string) {
   const words = title.split(" ");
@@ -18,24 +65,129 @@ function splitTopicTitle(title: string) {
   };
 }
 
-export function generateStaticParams() {
-  return mediaPressReleasePublications.topics.map((topic) => ({
+async function getSanityPublicationTopic(slug: string) {
+  try {
+    return await client
+      .withConfig({ useCdn: false })
+      .fetch<SanityPublicationTopic | null>(PUBLICATION_TOPIC_QUERY, { slug });
+  } catch (error) {
+    console.error("Failed to load Sanity publication topic", error);
+    return null;
+  }
+}
+
+function getFallbackTopic(slug: string): PublicationTopic | null {
+  const topic = mediaPressReleasePublications.topics.find(
+    (item) => item.slug === slug,
+  );
+
+  if (!topic) {
+    return null;
+  }
+
+  return {
+    title: topic.title,
+    documents: topic.documents.map((document) => ({
+      id: document.title,
+      title: document.title,
+      href: document.href,
+      image: document.image,
+    })),
+  };
+}
+
+function normalizeImage(
+  image: PublicationImage | undefined,
+  fallback: PublicationDocument["image"] | undefined,
+  alt: string,
+) {
+  if (image?.src) {
+    return {
+      src: image.src,
+      alt: image.alt || alt,
+      width: image.width || 275,
+      height: image.height || 390,
+    };
+  }
+
+  return fallback;
+}
+
+function normalizeSanityTopic(
+  topic: SanityPublicationTopic | null,
+  fallback: PublicationTopic | null,
+): PublicationTopic | null {
+  if (!topic?.title) {
+    return fallback;
+  }
+
+  const topicTitle = topic.title;
+  const fallbackCover = fallback?.documents[0]?.image;
+  const topicCover = normalizeImage(topic.coverImage, fallbackCover, topicTitle);
+  const publications = (topic.publications || [])
+    .map((publication) => {
+      const title = publication.title;
+      const image = normalizeImage(publication.coverImage, topicCover, title || topicTitle);
+
+      if (!title || !image) {
+        return null;
+      }
+
+      return {
+        id: publication._id || title,
+        title,
+        href: publication.externalUrl || publication.fileUrl || "#",
+        image,
+      };
+    })
+    .filter((publication): publication is PublicationDocument =>
+      Boolean(publication),
+    );
+
+  return {
+    title: topicTitle,
+    description: topic.description,
+    documents: publications,
+  };
+}
+
+export async function generateStaticParams() {
+  const fallbackSlugs = mediaPressReleasePublications.topics.map((topic) => ({
     slug: topic.slug,
   }));
+
+  try {
+    const sanitySlugs = await client
+      .withConfig({ useCdn: false })
+      .fetch<{ slug?: string }[]>(PUBLICATION_TOPIC_SLUGS_QUERY);
+
+    return Array.from(
+      new Set(
+        [...sanitySlugs, ...fallbackSlugs]
+          .map((item) => item.slug)
+          .filter(Boolean),
+      ),
+    ).map((slug) => ({ slug }));
+  } catch {
+    return fallbackSlugs;
+  }
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/media-press-release/publications/[slug]">) {
   const { slug } = await params;
-  const topic = mediaPressReleasePublications.topics.find(
-    (item) => item.slug === slug,
-  );
+  const fallback = getFallbackTopic(slug);
+  const sanityTopic = await getSanityPublicationTopic(slug);
+  const topic = normalizeSanityTopic(sanityTopic, fallback);
 
   return {
     title: topic
       ? `${topic.title} Publications | ChildFund Cambodia`
       : "Publications",
+    description:
+      topic?.description ||
+      `Browse ${topic?.title || "publication"} documents from ChildFund Cambodia.`,
   };
 }
 
@@ -43,9 +195,9 @@ export default async function PublicationTopicPage({
   params,
 }: PageProps<"/media-press-release/publications/[slug]">) {
   const { slug } = await params;
-  const topic = mediaPressReleasePublications.topics.find(
-    (item) => item.slug === slug,
-  );
+  const fallback = getFallbackTopic(slug);
+  const sanityTopic = await getSanityPublicationTopic(slug);
+  const topic = normalizeSanityTopic(sanityTopic, fallback);
 
   if (!topic) {
     notFound();
@@ -106,35 +258,47 @@ export default async function PublicationTopicPage({
           </div>
 
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {topic.documents.map((document) => (
-              <article className="text-center" key={document.title}>
-                <div className="mx-auto max-w-[170px] overflow-hidden rounded-sm shadow-[0_10px_22px_rgba(0,0,0,0.22)]">
-                  <Image
-                    alt={document.image.alt}
-                    className="aspect-[275/390] h-auto w-full object-cover"
-                    height={document.image.height}
-                    src={document.image.src}
-                    width={document.image.width}
-                  />
-                </div>
+            {topic.documents.map((document) => {
+              const hasDocumentLink = document.href !== "#";
 
-                <h2 className="mx-auto mt-5 max-w-[12rem] text-sm font-semibold leading-tight text-white">
-                  {document.title}
-                </h2>
+              return (
+                <article className="text-center" key={document.id}>
+                  <div className="mx-auto max-w-[170px] overflow-hidden rounded-sm shadow-[0_10px_22px_rgba(0,0,0,0.22)]">
+                    <Image
+                      alt={document.image.alt}
+                      className="aspect-[275/390] h-auto w-full object-cover"
+                      height={document.image.height}
+                      src={document.image.src}
+                      width={document.image.width}
+                    />
+                  </div>
 
-                <Link
-                  className="mt-4 inline-flex h-9 items-center justify-center rounded-full px-6 text-xs font-bold uppercase transition hover:brightness-95"
-                  href={document.href}
-                  style={{
-                    backgroundColor: brandColors.lightGreen,
-                    color: "white",
-                  }}
-                >
-                  Read More
-                </Link>
-              </article>
-            ))}
+                  <h2 className="mx-auto mt-5 max-w-[12rem] text-sm font-semibold leading-tight text-white">
+                    {document.title}
+                  </h2>
+
+                  <Link
+                    className="mt-4 inline-flex h-9 items-center justify-center rounded-full px-6 text-xs font-bold uppercase transition hover:brightness-95"
+                    href={document.href}
+                    rel={hasDocumentLink ? "noreferrer" : undefined}
+                    style={{
+                      backgroundColor: brandColors.lightGreen,
+                      color: "white",
+                    }}
+                    target={hasDocumentLink ? "_blank" : undefined}
+                  >
+                    Read More
+                  </Link>
+                </article>
+              );
+            })}
           </div>
+
+          {topic.documents.length === 0 ? (
+            <p className="mt-12 text-center text-sm text-white/75">
+              No publications have been added for this topic yet.
+            </p>
+          ) : null}
 
           <div className="mt-10 flex justify-center gap-3">
             <button
