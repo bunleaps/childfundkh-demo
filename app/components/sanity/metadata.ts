@@ -10,6 +10,7 @@ type SeoImage = {
 type SanitySeo = {
   title?: string;
   description?: string;
+  keywords?: string[];
   image?: SeoImage;
 };
 
@@ -31,6 +32,13 @@ export function buildSanityMetadata({
 }: SanityMetadataOptions): Metadata {
   const title = page?.seo?.title || page?.title || fallbackTitle;
   const description = page?.seo?.description || fallbackDescription;
+  const keywords = Array.from(
+    new Set(
+      (page?.seo?.keywords || [])
+        .map((keyword) => keyword.trim())
+        .filter(Boolean),
+    ),
+  );
   const image = page?.seo?.image?.src
     ? {
         url: page.seo.image.src,
@@ -43,6 +51,7 @@ export function buildSanityMetadata({
   return {
     title,
     description,
+    keywords: keywords.length ? keywords : undefined,
     openGraph: {
       title,
       description,

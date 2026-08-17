@@ -21,6 +21,17 @@ export const seo = defineType({
       validation: (rule) => rule.max(160).warning('Search results usually truncate after this.'),
     }),
     defineField({
+      name: 'keywords',
+      title: 'SEO keywords',
+      type: 'array',
+      description:
+        'Optional keyword tags for older SEO tools. Search engines mainly use the page title, description, headings, and visible content.',
+      of: [{type: 'string'}],
+      options: {layout: 'tags'},
+      validation: (rule) =>
+        rule.unique().max(12).warning('Keep this focused. Too many keywords can look spammy.'),
+    }),
+    defineField({
       name: 'image',
       title: 'Social share image',
       type: 'imageWithAlt',
