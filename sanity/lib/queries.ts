@@ -225,6 +225,16 @@ export const PUBLICATION_TOPIC_QUERY = defineQuery(`
           keywords,
           image{${imageFields}}
         }
-      }
+    }
+  }
+`)
+
+export const FEATURED_VIDEOS_QUERY = defineQuery(`
+  *[_type == "video" && defined(title) && defined(url)] | order(_createdAt asc){
+    _id,
+    title,
+    url,
+    description,
+    thumbnail{${imageFields}}
   }
 `)

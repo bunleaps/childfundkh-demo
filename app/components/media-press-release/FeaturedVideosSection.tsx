@@ -1,94 +1,85 @@
-"use client";
+import { mediaPressReleaseVideos } from "../../data/site";
+import { client } from "../../../sanity/lib/client";
+import { FEATURED_VIDEOS_QUERY } from "../../../sanity/lib/queries";
+import {
+  FeaturedVideosCarousel,
+  type FeaturedVideoCard,
+} from "./FeaturedVideosCarousel";
 
-import Image from "next/image";
-import { useState } from "react";
-import { FiChevronLeft, FiChevronRight, FiPlay } from "react-icons/fi";
-import { brandColors, mediaPressReleaseVideos } from "../../data/site";
+type SanityImage = {
+  src?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+};
 
-export function FeaturedVideosSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeVideo = mediaPressReleaseVideos[activeIndex];
+type SanityFeaturedVideo = {
+  _id?: string;
+  title?: string;
+  url?: string;
+  description?: string;
+  thumbnail?: SanityImage;
+};
 
-  function showPrevious() {
-    setActiveIndex((current) =>
-      current === 0 ? mediaPressReleaseVideos.length - 1 : current - 1,
-    );
+function fallbackVideos(): FeaturedVideoCard[] {
+  return mediaPressReleaseVideos.map((video) => ({
+    id: video.href,
+    title: video.title,
+    href: video.href,
+    description: video.description,
+    image: video.image,
+  }));
+}
+
+function normalizeVideos(videos: SanityFeaturedVideo[]): FeaturedVideoCard[] {
+  const fallback = fallbackVideos();
+
+  return videos
+    .map((video, index) => {
+      const fallbackVideo = fallback[index % fallback.length];
+
+      if (!video.title || !video.url) {
+        return null;
+      }
+
+      const image = video.thumbnail?.src ? video.thumbnail : fallbackVideo?.image;
+
+      if (!image?.src) {
+        return null;
+      }
+
+      return {
+        id: video._id || video.url,
+        title: video.title,
+        href: video.url,
+        description: video.description || fallbackVideo?.description || "",
+        image: {
+          src: image.src,
+          alt: image.alt || video.title,
+          width: image.width || 570,
+          height: image.height || 340,
+        },
+      };
+    })
+    .filter((video): video is FeaturedVideoCard => Boolean(video));
+}
+
+async function getFeaturedVideos() {
+  try {
+    const videos = await client
+      .withConfig({ useCdn: false })
+      .fetch<SanityFeaturedVideo[]>(FEATURED_VIDEOS_QUERY);
+    const normalizedVideos = normalizeVideos(videos);
+
+    return normalizedVideos.length ? normalizedVideos : fallbackVideos();
+  } catch (error) {
+    console.error("Failed to load Sanity featured videos", error);
+    return fallbackVideos();
   }
+}
 
-  function showNext() {
-    setActiveIndex((current) =>
-      current === mediaPressReleaseVideos.length - 1 ? 0 : current + 1,
-    );
-  }
+export async function FeaturedVideosSection() {
+  const videos = await getFeaturedVideos();
 
-  return (
-    <section
-      className="flex min-h-[720px] items-center px-4 py-14 sm:min-h-[680px] sm:px-5 sm:py-16 lg:min-h-[520px] lg:px-6 lg:py-20"
-      style={{
-        backgroundColor: brandColors.neonGreen,
-        color: brandColors.darkGreen,
-      }}
-    >
-      <div className="mx-auto grid max-w-[82rem] gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-center">
-        <div className="flex min-h-[420px] flex-col justify-center sm:min-h-[390px] lg:min-h-[360px]">
-          <h2 className="font-block min-h-[7.75rem] max-w-[46rem] text-3xl uppercase leading-tight tracking-normal sm:min-h-[9.5rem] sm:text-4xl lg:min-h-[11rem] lg:text-5xl">
-            {activeVideo.title}
-          </h2>
-
-          <p className="mt-6 min-h-[10rem] max-w-[44rem] text-xl leading-snug sm:min-h-[11rem] sm:text-2xl lg:min-h-[8rem]">
-            {activeVideo.description}
-          </p>
-
-          <div className="mt-10 flex gap-3">
-            <button
-              aria-label="Show previous video"
-              className="grid size-11 place-items-center rounded-full text-3xl text-white transition hover:scale-105"
-              onClick={showPrevious}
-              style={{ backgroundColor: "black" }}
-              type="button"
-            >
-              <FiChevronLeft aria-hidden="true" />
-            </button>
-            <button
-              aria-label="Show next video"
-              className="grid size-11 place-items-center rounded-full text-3xl text-white transition hover:scale-105"
-              onClick={showNext}
-              style={{ backgroundColor: "black" }}
-              type="button"
-            >
-              <FiChevronRight aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        <a
-          aria-label={`Watch ${activeVideo.title}`}
-          className="group relative mx-auto aspect-square w-full max-w-[420px] overflow-hidden rounded-[22px] shadow-[0_10px_20px_rgba(11,61,37,0.22)] transition hover:-translate-y-1 hover:shadow-[0_16px_26px_rgba(11,61,37,0.26)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 lg:mx-0 lg:justify-self-end"
-          href={activeVideo.href}
-          rel="noopener noreferrer"
-          target="_blank"
-          style={{ outlineColor: brandColors.darkGreen }}
-        >
-          <Image
-            alt={activeVideo.image.alt}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            height={activeVideo.image.height}
-            priority={activeIndex === 0}
-            src={activeVideo.image.src}
-            width={activeVideo.image.width}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition group-hover:scale-110 sm:size-16"
-            style={{ backgroundColor: brandColors.darkGreen }}
-          >
-            <FiPlay
-              className="ml-1 size-6 sm:size-7"
-              style={{ color: brandColors.neonGreen }}
-            />
-          </div>
-        </a>
-      </div>
-    </section>
-  );
+  return <FeaturedVideosCarousel videos={videos} />;
 }
