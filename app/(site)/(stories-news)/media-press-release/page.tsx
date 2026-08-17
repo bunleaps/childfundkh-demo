@@ -6,6 +6,8 @@ import { PublicationsSection } from "@/app/components/media-press-release/Public
 import { ContactSection } from "@/app/components/ContactSection";
 import { brandColors } from "@/app/data/site";
 
+export const dynamic = "force-dynamic";
+
 export default function MediaPressReleasePage() {
   return (
     <>

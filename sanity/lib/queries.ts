@@ -190,6 +190,20 @@ export const PUBLICATION_TOPIC_SLUGS_QUERY = defineQuery(`
   }
 `)
 
+export const PUBLICATION_TOPICS_QUERY = defineQuery(`
+  *[_type == "publicationTopic" && defined(slug.current)] | order(title asc){
+    _id,
+    title,
+    "slug": slug.current,
+    description,
+    coverImage{${imageFields}},
+    "publications": *[_type == "publication" && topic._ref == ^._id]
+      | order(publishedAt desc, title asc)[0...1]{
+        coverImage{${imageFields}}
+      }
+  }
+`)
+
 export const PUBLICATION_TOPIC_QUERY = defineQuery(`
   *[_type == "publicationTopic" && slug.current == $slug][0]{
     _id,

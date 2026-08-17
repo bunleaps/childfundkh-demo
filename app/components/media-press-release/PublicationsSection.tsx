@@ -1,101 +1,93 @@
-"use client";
+import { mediaPressReleasePublications } from "../../data/site";
+import { client } from "../../../sanity/lib/client";
+import { PUBLICATION_TOPICS_QUERY } from "../../../sanity/lib/queries";
+import {
+  PublicationsCarousel,
+  type PublicationTopicCard,
+} from "./PublicationsCarousel";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { brandColors, mediaPressReleasePublications } from "../../data/site";
+type SanityImage = {
+  src?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+};
 
-const visibleCount = 3;
+type SanityPublicationTopicCard = {
+  _id?: string;
+  title?: string;
+  slug?: string;
+  description?: string;
+  coverImage?: SanityImage;
+  publications?: {
+    coverImage?: SanityImage;
+  }[];
+};
 
-export function PublicationsSection() {
-  const [startIndex, setStartIndex] = useState(0);
-  const topics = mediaPressReleasePublications.topics;
+function fallbackTopics(): PublicationTopicCard[] {
+  return mediaPressReleasePublications.topics.map((topic) => ({
+    id: topic.slug,
+    slug: topic.slug,
+    title: topic.title,
+    image: topic.image,
+  }));
+}
 
-  const visibleTopics = useMemo(
-    () =>
-      Array.from(
-        { length: Math.min(visibleCount, topics.length) },
-        (_, index) => topics[(startIndex + index) % topics.length],
-      ),
-    [startIndex, topics],
+function normalizeTopics(
+  topics: SanityPublicationTopicCard[],
+): PublicationTopicCard[] {
+  const fallbackBySlug = new Map(
+    fallbackTopics().map((topic) => [topic.slug, topic]),
   );
 
-  function showPrevious() {
-    setStartIndex((current) =>
-      current === 0 ? topics.length - 1 : current - 1,
-    );
+  return topics
+    .map((topic) => {
+      if (!topic.title || !topic.slug) {
+        return null;
+      }
+
+      const fallback = fallbackBySlug.get(topic.slug);
+      const image = topic.coverImage?.src
+        ? topic.coverImage
+        : topic.publications?.[0]?.coverImage?.src
+          ? topic.publications[0].coverImage
+          : fallback?.image;
+
+      if (!image?.src) {
+        return null;
+      }
+
+      return {
+        id: topic._id || topic.slug,
+        slug: topic.slug,
+        title: topic.title,
+        image: {
+          src: image.src,
+          alt: image.alt || topic.title,
+          width: image.width || 275,
+          height: image.height || 390,
+        },
+      };
+    })
+    .filter((topic): topic is PublicationTopicCard => Boolean(topic));
+}
+
+async function getPublicationTopics() {
+  try {
+    const topics = await client
+      .withConfig({ useCdn: false })
+      .fetch<SanityPublicationTopicCard[]>(PUBLICATION_TOPICS_QUERY);
+    const normalizedTopics = normalizeTopics(topics);
+
+    return normalizedTopics.length ? normalizedTopics : fallbackTopics();
+  } catch (error) {
+    console.error("Failed to load Sanity publication topics", error);
+    return fallbackTopics();
   }
+}
 
-  function showNext() {
-    setStartIndex((current) => (current + 1) % topics.length);
-  }
+export async function PublicationsSection() {
+  const topics = await getPublicationTopics();
 
-  return (
-    <section
-      className="px-5 py-14 text-white sm:px-6 sm:py-16 lg:px-8 lg:py-20"
-      style={{ backgroundColor: brandColors.darkGreen }}
-    >
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-        <div>
-          <h2 className="font-block text-4xl uppercase leading-none tracking-normal sm:text-5xl lg:text-6xl">
-            {mediaPressReleasePublications.title}
-          </h2>
-          <p className="mt-8 max-w-md text-2xl leading-tight sm:text-3xl">
-            {mediaPressReleasePublications.intro}
-          </p>
-        </div>
-
-        <div>
-          <div className="grid gap-6 sm:grid-cols-3">
-            {visibleTopics.map((topic) => (
-              <Link
-                className="group block text-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4"
-                href={`/media-press-release/publications/${topic.slug}`}
-                key={topic.slug}
-                style={{ outlineColor: brandColors.neonGreen }}
-              >
-                <div className="mx-auto max-w-[190px] overflow-hidden rounded-[22px] shadow-[0_10px_20px_rgba(0,0,0,0.22)] transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_16px_28px_rgba(0,0,0,0.28)] sm:max-w-[180px] lg:max-w-[205px]">
-                  <Image
-                    alt={topic.image.alt}
-                    className="aspect-[275/390] h-auto w-full object-cover transition duration-500 group-hover:scale-105"
-                    height={topic.image.height}
-                    src={topic.image.src}
-                    width={topic.image.width}
-                  />
-                </div>
-                <h3 className="mt-5 text-lg font-semibold leading-tight text-white">
-                  {topic.title}
-                </h3>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-8 flex justify-center gap-3 sm:justify-end">
-            <button
-              aria-label="Show previous publication topics"
-              className="grid size-10 place-items-center rounded-full text-2xl transition hover:scale-105"
-              onClick={showPrevious}
-              style={{
-                backgroundColor: "rgba(255,255,255,0.55)",
-                color: brandColors.darkGreen,
-              }}
-              type="button"
-            >
-              <FiChevronLeft aria-hidden="true" />
-            </button>
-            <button
-              aria-label="Show next publication topics"
-              className="grid size-10 place-items-center rounded-full bg-white text-2xl transition hover:scale-105"
-              onClick={showNext}
-              style={{ color: brandColors.darkGreen }}
-              type="button"
-            >
-              <FiChevronRight aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <PublicationsCarousel topics={topics} />;
 }
