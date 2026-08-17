@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SanityContactSections } from "../../components/sanity/SanityContactSections";
+import { buildSanityMetadata } from "../../components/sanity/metadata";
 import { client } from "../../../sanity/lib/client";
 import { CONTACT_PAGE_QUERY } from "../../../sanity/lib/queries";
 
@@ -17,11 +18,11 @@ async function getContactPage() {
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getContactPage();
 
-  return {
-    title: page?.seo?.title || page?.title || "Contact Us | ChildFund Cambodia",
-    description:
-      page?.seo?.description || "Get in touch with ChildFund Cambodia.",
-  };
+  return buildSanityMetadata({
+    page,
+    fallbackTitle: "Contact Us | ChildFund Cambodia",
+    fallbackDescription: "Get in touch with ChildFund Cambodia.",
+  });
 }
 
 export default async function ContactUsPage() {

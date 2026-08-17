@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import { SanityHomepageSections } from "../../components/sanity/SanityHomepageSections";
+import { buildSanityMetadata } from "../../components/sanity/metadata";
 import { client } from "../../../sanity/lib/client";
 import { HOME_PAGE_QUERY } from "../../../sanity/lib/queries";
-
-export const metadata: Metadata = {
-  title: "Sanity Homepage | ChildFund Cambodia",
-  description: "Sanity-powered homepage comparison for ChildFund Cambodia.",
-};
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +13,16 @@ async function getHomePage() {
     console.error("Failed to load Sanity homepage comparison", error);
     return null;
   }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getHomePage();
+
+  return buildSanityMetadata({
+    page,
+    fallbackTitle: "Sanity Homepage | ChildFund Cambodia",
+    fallbackDescription: "Sanity-powered homepage comparison for ChildFund Cambodia.",
+  });
 }
 
 export default async function SanityHomepage() {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SanityHomepageSections } from "../components/sanity/SanityHomepageSections";
+import { buildSanityMetadata } from "../components/sanity/metadata";
 import { client } from "../../sanity/lib/client";
 import { HOME_PAGE_QUERY } from "../../sanity/lib/queries";
 
@@ -17,12 +18,12 @@ async function getHomePage() {
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getHomePage();
 
-  return {
-    title: page?.seo?.title || page?.title || "ChildFund Cambodia",
-    description:
-      page?.seo?.description ||
+  return buildSanityMetadata({
+    page,
+    fallbackTitle: "ChildFund Cambodia",
+    fallbackDescription:
       "ChildFund Cambodia works with communities and partners to help children and young people realise their rights.",
-  };
+  });
 }
 
 export default async function Home() {

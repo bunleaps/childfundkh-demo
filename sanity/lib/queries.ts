@@ -13,7 +13,11 @@ export const HOME_PAGE_QUERY = defineQuery(`
     _id,
     title,
     template,
-    seo,
+    seo{
+      title,
+      description,
+      image{${imageFields}}
+    },
     sections[]{
       ...,
       image{${imageFields}},
@@ -48,7 +52,11 @@ export const CONTACT_PAGE_QUERY = defineQuery(`
     _id,
     title,
     template,
-    seo,
+    seo{
+      title,
+      description,
+      image{${imageFields}}
+    },
     sections[]{
       ...,
       image{${imageFields}},
@@ -89,7 +97,11 @@ export const WHAT_WE_DO_PAGE_QUERY = defineQuery(`
     _id,
     title,
     template,
-    seo,
+    seo{
+      title,
+      description,
+      image{${imageFields}}
+    },
     sections[]{
       ...,
       image{${imageFields}},
@@ -124,7 +136,11 @@ export const WHERE_WE_WORK_PAGE_QUERY = defineQuery(`
     _id,
     title,
     template,
-    seo,
+    seo{
+      title,
+      description,
+      image{${imageFields}}
+    },
     sections[]{
       ...,
       image{${imageFields}},
