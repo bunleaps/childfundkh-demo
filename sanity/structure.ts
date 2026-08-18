@@ -48,6 +48,31 @@ export const structure: StructureResolver = (S) =>
                 .title('Where We Work')
                 .child(S.document().schemaType('page').documentId('whereWeWorkPage').title('Where We Work')),
               S.listItem()
+                .title('Theory and Team')
+                .child(S.document().schemaType('page').documentId('theoryAndTeamPage').title('Theory and Team')),
+              S.listItem()
+                .title('Partners and Collaborators')
+                .child(
+                  S.document()
+                    .schemaType('page')
+                    .documentId('partnersCollaboratorsPage')
+                    .title('Partners and Collaborators'),
+                ),
+              S.listItem()
+                .title('Stories')
+                .child(S.document().schemaType('page').documentId('storiesPage').title('Stories')),
+              S.listItem()
+                .title('Media and Publications')
+                .child(
+                  S.document()
+                    .schemaType('page')
+                    .documentId('mediaPressReleasePage')
+                    .title('Media and Publications'),
+                ),
+              S.listItem()
+                .title('Opportunity')
+                .child(S.document().schemaType('page').documentId('opportunityPage').title('Opportunity')),
+              S.listItem()
                 .title('Contact')
                 .child(S.document().schemaType('page').documentId('contactPage').title('Contact')),
             ]),

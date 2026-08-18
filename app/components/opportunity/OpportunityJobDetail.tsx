@@ -8,6 +8,7 @@ type OpportunityJob = {
   description: readonly string[];
   scope: readonly string[];
   criteria: readonly string[];
+  jobDescriptionFileUrl?: string;
   applyLabel: string;
 };
 
@@ -42,24 +43,40 @@ export function OpportunityJobDetail({ job }: OpportunityJobDetailProps) {
           </div>
 
           <div className="mt-8 grid gap-8 text-sm leading-relaxed sm:text-base lg:grid-cols-2">
-            <section>
-              <h2 className="font-bold">Consultant Outputs</h2>
-              <ul className="mt-3 list-disc space-y-2 pl-5">
-                {job.scope.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
+            {job.scope.length ? (
+              <section>
+                <h2 className="font-bold">Consultant Outputs</h2>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  {job.scope.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
-            <section>
-              <h2 className="font-bold">Selection Criteria</h2>
-              <ul className="mt-3 list-disc space-y-2 pl-5">
-                {job.criteria.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
+            {job.criteria.length ? (
+              <section>
+                <h2 className="font-bold">Selection Criteria</h2>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  {job.criteria.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
           </div>
+
+          {job.jobDescriptionFileUrl ? (
+            <a
+              className="mt-8 inline-flex min-h-10 items-center justify-center rounded-full px-6 py-2 text-sm font-extrabold uppercase text-white transition hover:brightness-110"
+              href={job.jobDescriptionFileUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+              style={{ backgroundColor: brandColors.darkGreen }}
+            >
+              Download job description
+            </a>
+          ) : null}
         </div>
 
         <Link

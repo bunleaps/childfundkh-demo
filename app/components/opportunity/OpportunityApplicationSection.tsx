@@ -8,6 +8,7 @@ type OpportunityJob = {
   location: string;
   position: string;
   deadline: string;
+  employmentType?: string;
 };
 
 type OpportunityApplicationSectionProps = {
@@ -93,7 +94,7 @@ export function OpportunityApplicationSection({
             </div>
             <div>
               <dt className="font-bold">Employment Type</dt>
-              <dd className="mt-1">Consultant</dd>
+              <dd className="mt-1">{job.employmentType || "Consultant"}</dd>
             </div>
             <div>
               <dt className="font-bold">Application Deadline</dt>

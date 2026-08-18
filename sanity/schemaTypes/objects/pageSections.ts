@@ -60,9 +60,96 @@ const educationVariantField = defineField({
 
 export const pageSections = defineType({
   name: 'pageSections',
-  title: 'Page sections',
+  title: 'Sections / components',
   type: 'array',
   icon: ComponentIcon,
+  options: {
+    insertMenu: {
+      filter: true,
+      showIcons: true,
+      views: [{name: 'list'}],
+      groups: [
+        {
+          name: 'reusable',
+          title: 'Reusable sections',
+          of: ['heroSection', 'textSection', 'featureCards', 'logoGrid', 'contactBand'],
+        },
+        {
+          name: 'homepage',
+          title: 'Homepage',
+          of: [
+            'homepageQuote',
+            'homepageVision',
+            'homepageMission',
+            'homepageValues',
+            'homepageStories',
+            'homepageSupporters',
+            'homepageContact',
+          ],
+        },
+        {
+          name: 'whatWeDo',
+          title: 'What We Do',
+          of: [
+            'whatWeDoHero',
+            'whatWeDoEducationQuote',
+            'whatWeDoEducationCarousel',
+            'whatWeDoSplitStatement',
+            'whatWeDoImagePills',
+            'whatWeDoHealth',
+            'whatWeDoPillList',
+            'whatWeDoSocialLearning',
+          ],
+        },
+        {
+          name: 'whereWeWork',
+          title: 'Where We Work',
+          of: ['whereWeWorkHero', 'whereWeWorkOffices', 'whereWeWorkHistory'],
+        },
+        {
+          name: 'theoryTeam',
+          title: 'Theory and Team',
+          of: [
+            'theoryTeamHero',
+            'theoryTeamPovertyReasons',
+            'theoryTeamProgramThemes',
+            'theoryTeamLeadership',
+          ],
+        },
+        {
+          name: 'partnersCollaborators',
+          title: 'Partners and Collaborators',
+          of: [
+            'partnersCollaboratorsHero',
+            'partnersIntro',
+            'partnersList',
+            'collaboratorsIntro',
+            'collaboratorsLogoGrid',
+          ],
+        },
+        {
+          name: 'storiesBlog',
+          title: 'Stories / Blog',
+          of: ['storiesHero', 'storiesListing'],
+        },
+        {
+          name: 'mediaPublications',
+          title: 'Media and Publications',
+          of: ['mediaPressReleaseHero', 'featuredVideosSection', 'publicationTopicsSection', 'mediaReleasesSection'],
+        },
+        {
+          name: 'opportunity',
+          title: 'Opportunity',
+          of: ['opportunityHero', 'opportunityOpenings'],
+        },
+        {
+          name: 'contact',
+          title: 'Contact',
+          of: ['contactHero', 'contactDetailsForm', 'contactMap', 'contactFaqs'],
+        },
+      ],
+    },
+  },
   of: [
     defineArrayMember({
       name: 'heroSection',
@@ -1380,6 +1467,528 @@ export const pageSections = defineType({
           return {
             title: title || 'Where We Work history',
             subtitle: `${itemCount || 0} history items`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'theoryTeamHero',
+      title: 'Theory and Team hero',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'highlight',
+          type: 'string',
+          description: 'Optional word or line to emphasize in neon green.',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          lineCount: 'titleLines.length',
+        },
+        prepare({title, lineCount}) {
+          return {
+            title: 'Theory and Team hero',
+            subtitle: title || `${lineCount || 0} title lines`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'theoryTeamPovertyReasons',
+      title: 'Theory and Team poverty reasons',
+      type: 'object',
+      icon: TextIcon,
+      fields: [
+        defineField({
+          name: 'lead',
+          title: 'Lead statement',
+          type: 'text',
+          rows: 4,
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'items',
+          title: 'Reason statements',
+          type: 'array',
+          of: [defineArrayMember({type: 'text', rows: 3})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'lead',
+          itemCount: 'items.length',
+        },
+        prepare({title, itemCount}) {
+          return {
+            title: 'Theory and Team poverty reasons',
+            subtitle: title || `${itemCount || 0} reasons`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'theoryTeamProgramThemes',
+      title: 'Theory and Team program themes',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        introField,
+        defineField({
+          name: 'cards',
+          title: 'Program theme cards',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({
+                  name: 'title',
+                  type: 'string',
+                  validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'icon',
+                  type: 'imageWithAlt',
+                }),
+                defineField({
+                  name: 'variant',
+                  title: 'Card color',
+                  type: 'string',
+                  initialValue: 'white',
+                  options: {
+                    list: [
+                      {title: 'White', value: 'white'},
+                      {title: 'Light green', value: 'green'},
+                    ],
+                    layout: 'radio',
+                  },
+                }),
+              ],
+              preview: {
+                select: {
+                  title: 'title',
+                  subtitle: 'variant',
+                  media: 'icon',
+                },
+              },
+            }),
+          ],
+          validation: (rule) => rule.min(1).required(),
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'intro',
+          cardCount: 'cards.length',
+        },
+        prepare({title, cardCount}) {
+          return {
+            title: 'Theory and Team program themes',
+            subtitle: title || `${cardCount || 0} cards`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'theoryTeamLeadership',
+      title: 'Theory and Team leadership',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'members',
+          title: 'Team members',
+          type: 'array',
+          of: [defineArrayMember({type: 'reference', to: [{type: 'person'}]})],
+          validation: (rule) => rule.min(1),
+        }),
+        defineField({
+          name: 'cta',
+          title: 'CTA',
+          type: 'object',
+          fields: [
+            defineField({name: 'label', type: 'string'}),
+            defineField({name: 'href', type: 'string'}),
+          ],
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          memberCount: 'members.length',
+        },
+        prepare({title, memberCount}) {
+          return {
+            title: title || 'Theory and Team leadership',
+            subtitle: `${memberCount || 0} team members`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'partnersCollaboratorsHero',
+      title: 'Partners and Collaborators hero',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'highlight',
+          type: 'string',
+          description: 'Optional word or line to emphasize in neon green.',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          lineCount: 'titleLines.length',
+        },
+        prepare({title, lineCount}) {
+          return {
+            title: 'Partners and Collaborators hero',
+            subtitle: title || `${lineCount || 0} title lines`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'partnersIntro',
+      title: 'Partners intro',
+      type: 'object',
+      icon: TextIcon,
+      fields: [
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 4,
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'label',
+          type: 'string',
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'background',
+          type: 'imageWithAlt',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'label',
+          subtitle: 'text',
+          media: 'background',
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'partnersList',
+      title: 'Partners list',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'partners',
+          title: 'Partners to show',
+          type: 'array',
+          of: [defineArrayMember({type: 'reference', to: [{type: 'partner'}]})],
+          validation: (rule) => rule.min(1),
+        }),
+      ],
+      preview: {
+        select: {
+          partnerCount: 'partners.length',
+        },
+        prepare({partnerCount}) {
+          return {
+            title: 'Partners list',
+            subtitle: `${partnerCount || 0} partners`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'collaboratorsIntro',
+      title: 'Collaborators intro',
+      type: 'object',
+      icon: TextIcon,
+      fields: [
+        defineField({
+          name: 'label',
+          type: 'string',
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: 'text',
+          type: 'text',
+          rows: 4,
+          validation: (rule) => rule.required(),
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'label',
+          subtitle: 'text',
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'collaboratorsLogoGrid',
+      title: 'Collaborators logo grid',
+      type: 'object',
+      icon: ImagesIcon,
+      fields: [
+        defineField({
+          name: 'collaborators',
+          title: 'Collaborators to show',
+          type: 'array',
+          of: [defineArrayMember({type: 'reference', to: [{type: 'partner'}]})],
+          validation: (rule) => rule.min(1),
+        }),
+        defineField({
+          name: 'logos',
+          title: 'Inline logos',
+          description: 'Use this only when a logo should not be reused as a partner/collaborator document.',
+          type: 'array',
+          of: [defineArrayMember({type: 'imageWithAlt'})],
+        }),
+      ],
+      preview: {
+        select: {
+          collaboratorCount: 'collaborators.length',
+          logoCount: 'logos.length',
+        },
+        prepare({collaboratorCount, logoCount}) {
+          return {
+            title: 'Collaborators logo grid',
+            subtitle: `${collaboratorCount || logoCount || 0} logos`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'storiesHero',
+      title: 'Stories hero',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'highlight',
+          type: 'string',
+          description: 'Optional word or line to emphasize in neon green.',
+        }),
+        defineField({
+          name: 'image',
+          type: 'imageWithAlt',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          media: 'image',
+        },
+        prepare({title, media}) {
+          return {title: title || 'Stories hero', media}
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'storiesListing',
+      title: 'Stories listing',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'title',
+          type: 'string',
+          description: 'Internal label only. Stories are pulled from published Story documents.',
+        }),
+      ],
+      preview: {
+        prepare() {
+          return {
+            title: 'Stories listing',
+            subtitle: 'Shows published stories/blog posts',
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'mediaPressReleaseHero',
+      title: 'Media and Publications hero',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'highlight',
+          type: 'string',
+          description: 'Optional word or line to emphasize in neon green.',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          lineCount: 'titleLines.length',
+        },
+        prepare({title, lineCount}) {
+          return {
+            title: 'Media and Publications hero',
+            subtitle: title || `${lineCount || 0} title lines`,
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'featuredVideosSection',
+      title: 'Featured videos',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'title',
+          type: 'string',
+          description: 'Internal label only. Videos are pulled from Featured video documents.',
+        }),
+      ],
+      preview: {
+        prepare() {
+          return {
+            title: 'Featured videos',
+            subtitle: 'Shows featured video documents',
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'publicationTopicsSection',
+      title: 'Publication topics',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'title',
+          type: 'string',
+          description: 'Internal label only. Topics are pulled from Publication topic documents.',
+        }),
+      ],
+      preview: {
+        prepare() {
+          return {
+            title: 'Publication topics',
+            subtitle: 'Shows publication topic documents',
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'mediaReleasesSection',
+      title: 'Media releases',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'title',
+          type: 'string',
+          description: 'Internal label only. Releases are pulled from Media release documents.',
+        }),
+      ],
+      preview: {
+        prepare() {
+          return {
+            title: 'Media releases',
+            subtitle: 'Shows media release documents',
+          }
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'opportunityHero',
+      title: 'Opportunity hero',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'titleLines',
+          title: 'Title lines',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+          validation: (rule) => rule.min(1).required(),
+        }),
+        defineField({
+          name: 'highlight',
+          type: 'string',
+          description: 'Optional word or line to emphasize in neon green.',
+        }),
+        defineField({
+          name: 'image',
+          type: 'imageWithAlt',
+        }),
+      ],
+      preview: {
+        select: {
+          title: 'titleLines.0',
+          media: 'image',
+        },
+        prepare({title, media}) {
+          return {title: title || 'Opportunity hero', media}
+        },
+      },
+    }),
+    defineArrayMember({
+      name: 'opportunityOpenings',
+      title: 'Opportunity openings',
+      type: 'object',
+      icon: ComponentIcon,
+      fields: [
+        defineField({
+          name: 'title',
+          type: 'string',
+          description: 'Internal label only. Openings are pulled from Job opportunity documents.',
+        }),
+      ],
+      preview: {
+        prepare() {
+          return {
+            title: 'Opportunity openings',
+            subtitle: 'Shows open job opportunity documents',
           }
         },
       },

@@ -8,6 +8,111 @@ const imageFields = `
   "height": asset->metadata.dimensions.height
 `
 
+const seoFields = `
+  title,
+  description,
+  keywords,
+  image{${imageFields}}
+`
+
+const articleBodyFields = `
+  ...,
+  _type == "storyImage" => {
+    ${imageFields}
+  }
+`
+
+const pageFields = `
+  _id,
+  title,
+  template,
+  seo{${seoFields}},
+  sections[]{
+    ...,
+    image{${imageFields}},
+    background{${imageFields}},
+    graphic{${imageFields}},
+    "rawItems": items,
+    items[]{
+      "value": @,
+      ...,
+      icon{${imageFields}},
+      image{${imageFields}},
+      background{${imageFields}}
+    },
+    cards[]{
+      ...,
+      icon{${imageFields}},
+      image{${imageFields}}
+    },
+    logos[]{${imageFields}},
+    stories[]->{
+      _id,
+      title,
+      "slug": slug.current,
+      excerpt,
+      publishedAt,
+      featuredImage{${imageFields}}
+    },
+    offices[]->{
+      _id,
+      name,
+      image{${imageFields}},
+      address,
+      mailbox,
+      phone,
+      mapUrl,
+      sortOrder
+    },
+    members[]->{
+      _id,
+      name,
+      role,
+      photo{${imageFields}},
+      bio,
+      sortOrder
+    },
+    partners[]->{
+      _id,
+      name,
+      kind,
+      logo{${imageFields}},
+      description,
+      website,
+      sortOrder
+    },
+    collaborators[]->{
+      _id,
+      name,
+      kind,
+      logo{${imageFields}},
+      description,
+      website,
+      sortOrder
+    },
+    faqs[]->{
+      _id,
+      question,
+      answer,
+      sortOrder
+    }
+  }
+`
+
+const storyFields = `
+  _id,
+  title,
+  "slug": slug.current,
+  status,
+  publishedAt,
+  excerpt,
+  featuredImage{${imageFields}},
+  author->{_id, name, role, image{${imageFields}}},
+  categories[]->{_id, title, "slug": slug.current},
+  body[]{${articleBodyFields}},
+  seo{${seoFields}}
+`
+
 export const HOME_PAGE_QUERY = defineQuery(`
   *[_type == "page" && (_id == "homePage" || template == "home" || slug.current == "home")][0]{
     _id,
@@ -24,7 +129,9 @@ export const HOME_PAGE_QUERY = defineQuery(`
       image{${imageFields}},
       background{${imageFields}},
       graphic{${imageFields}},
+      "rawItems": items,
       items[]{
+        "value": @,
         ...,
         icon{${imageFields}},
         image{${imageFields}},
@@ -48,6 +155,18 @@ export const HOME_PAGE_QUERY = defineQuery(`
   }
 `)
 
+export const PAGE_BY_ID_QUERY = defineQuery(`
+  *[_type == "page" && _id == $id][0]{
+    ${pageFields}
+  }
+`)
+
+export const PAGE_BY_SLUG_QUERY = defineQuery(`
+  *[_type == "page" && slug.current == $slug][0]{
+    ${pageFields}
+  }
+`)
+
 export const CONTACT_PAGE_QUERY = defineQuery(`
   *[_type == "page" && (_id == "contactPage" || template == "contact" || slug.current == "contact-us")][0]{
     _id,
@@ -64,7 +183,9 @@ export const CONTACT_PAGE_QUERY = defineQuery(`
       image{${imageFields}},
       background{${imageFields}},
       graphic{${imageFields}},
+      "rawItems": items,
       items[]{
+        "value": @,
         ...,
         icon{${imageFields}},
         image{${imageFields}},
@@ -110,7 +231,9 @@ export const WHAT_WE_DO_PAGE_QUERY = defineQuery(`
       image{${imageFields}},
       background{${imageFields}},
       graphic{${imageFields}},
+      "rawItems": items,
       items[]{
+        "value": @,
         ...,
         icon{${imageFields}},
         image{${imageFields}},
@@ -150,7 +273,9 @@ export const WHERE_WE_WORK_PAGE_QUERY = defineQuery(`
       image{${imageFields}},
       background{${imageFields}},
       graphic{${imageFields}},
+      "rawItems": items,
       items[]{
+        "value": @,
         ...,
         icon{${imageFields}},
         image{${imageFields}},
@@ -236,5 +361,75 @@ export const FEATURED_VIDEOS_QUERY = defineQuery(`
     url,
     description,
     thumbnail{${imageFields}}
+  }
+`)
+
+export const STORIES_QUERY = defineQuery(`
+  *[_type == "story" && status == "published" && defined(slug.current)]
+    | order(publishedAt desc, _createdAt desc){
+      ${storyFields}
+    }
+`)
+
+export const STORY_SLUGS_QUERY = defineQuery(`
+  *[_type == "story" && status == "published" && defined(slug.current)]{
+    "slug": slug.current
+  }
+`)
+
+export const STORY_BY_SLUG_QUERY = defineQuery(`
+  *[_type == "story" && status == "published" && slug.current == $slug][0]{
+    ${storyFields}
+  }
+`)
+
+export const JOBS_QUERY = defineQuery(`
+  *[_type == "jobOpportunity" && status == "open" && defined(slug.current)]
+    | order(deadline asc, _createdAt desc){
+      _id,
+      title,
+      "slug": slug.current,
+      location,
+      position,
+      employmentType,
+      deadline,
+      applyLabel
+    }
+`)
+
+export const JOB_SLUGS_QUERY = defineQuery(`
+  *[_type == "jobOpportunity" && status != "hidden" && defined(slug.current)]{
+    "slug": slug.current
+  }
+`)
+
+export const JOB_BY_SLUG_QUERY = defineQuery(`
+  *[_type == "jobOpportunity" && status != "hidden" && slug.current == $slug][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    status,
+    location,
+    position,
+    employmentType,
+    deadline,
+    description[]{${articleBodyFields}},
+    scope,
+    criteria,
+    "jobDescriptionFileUrl": jobDescriptionFile.asset->url,
+    applyLabel,
+    seo{${seoFields}}
+  }
+`)
+
+export const MEDIA_RELEASES_QUERY = defineQuery(`
+  *[_type == "mediaRelease" && defined(title)] | order(publishedAt desc, _createdAt desc){
+    _id,
+    title,
+    publishedAt,
+    summary,
+    coverImage{${imageFields}},
+    "fileUrl": file.asset->url,
+    externalUrl
   }
 `)

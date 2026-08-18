@@ -2,7 +2,86 @@ import Link from "next/link";
 import { FaCalendarAlt, FaMapMarkerAlt, FaUsers } from "react-icons/fa";
 import { brandColors, opportunityPage } from "../../data/site";
 
-export function OpportunityOpeningsSection() {
+export type SanityOpportunityJob = {
+  _id?: string;
+  slug?: string;
+  title?: string;
+  location?: string;
+  position?: string;
+  deadline?: string;
+  applyLabel?: string;
+};
+
+type OpportunityJobCard = {
+  id: string;
+  slug: string;
+  title: string;
+  location: string;
+  position: string;
+  deadline: string;
+};
+
+function formatDate(value?: string) {
+  if (!value) {
+    return "";
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(date);
+}
+
+function fallbackJobs(): OpportunityJobCard[] {
+  return opportunityPage.jobs.map((job) => ({
+    id: job.slug,
+    slug: job.slug,
+    title: job.title,
+    location: job.location,
+    position: job.position,
+    deadline: job.deadline,
+  }));
+}
+
+function normalizeJobs(jobs?: SanityOpportunityJob[]): OpportunityJobCard[] {
+  if (!jobs?.length) {
+    return fallbackJobs();
+  }
+
+  const normalized = jobs
+    .map((job) => {
+      if (!job.slug || !job.title) {
+        return null;
+      }
+
+      return {
+        id: job._id || job.slug,
+        slug: job.slug,
+        title: job.title,
+        location: job.location || "Cambodia",
+        position: job.position || job.applyLabel || "Open role",
+        deadline: formatDate(job.deadline) || "Open until filled",
+      };
+    })
+    .filter((job): job is OpportunityJobCard => Boolean(job));
+
+  return normalized.length ? normalized : fallbackJobs();
+}
+
+export function OpportunityOpeningsSection({
+  jobs,
+}: {
+  jobs?: SanityOpportunityJob[];
+}) {
+  const displayJobs = normalizeJobs(jobs);
+
   return (
     <section
       className="px-5 py-12 text-white sm:px-6 lg:px-8"
@@ -26,10 +105,10 @@ export function OpportunityOpeningsSection() {
           </div>
 
           <div className="divide-y divide-[#0B3D25]/15 md:divide-y-0">
-            {opportunityPage.jobs.map((job) => (
+            {displayJobs.map((job) => (
               <article
                 className="grid gap-5 py-5 md:grid-cols-[1.5fr_0.55fr_0.8fr] md:items-center"
-                key={job.slug}
+                key={job.id}
               >
                 <div>
                   <Link
