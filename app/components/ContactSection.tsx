@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import { FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { brandColors, contact } from "../data/site";
+import { useSiteSettings } from "./SiteSettingsProvider";
 
 const icons = {
   email: MdEmail,
@@ -15,6 +18,11 @@ type ContactSectionProps = {
 export function ContactSection({
   backgroundColor = "white",
 }: ContactSectionProps) {
+  const siteSettings = useSiteSettings();
+  const channels = siteSettings?.contactChannels?.length
+    ? siteSettings.contactChannels
+    : contact.channels;
+
   return (
     <section
       id="contact"
@@ -35,7 +43,7 @@ export function ContactSection({
           </p>
 
           <div className="flex flex-col gap-8 pt-1 text-lg font-medium leading-none sm:text-2xl lg:justify-start">
-            {contact.channels.map((channel) => {
+            {channels.map((channel) => {
               const Icon = icons[channel.type];
 
               return (

@@ -1,9 +1,8 @@
-import { ContactSection } from "../../components/ContactSection";
 import { OpportunityHeroSection } from "../../components/opportunity/OpportunityHeroSection";
 import { OpportunityOpeningsSection } from "../../components/opportunity/OpportunityOpeningsSection";
 import { GenericSanityPageSections } from "../../components/sanity/GenericSanityPageSections";
 import { buildSanityMetadata } from "../../components/sanity/metadata";
-import { brandColors, opportunityPage } from "../../data/site";
+import { opportunityPage } from "../../data/site";
 import { client } from "../../../sanity/lib/client";
 import { JOBS_QUERY, PAGE_BY_ID_QUERY } from "../../../sanity/lib/queries";
 
@@ -46,7 +45,6 @@ export default async function OpportunityPage() {
           <OpportunityOpeningsSection jobs={jobs} />
         </>
       )}
-      <ContactSection backgroundColor={brandColors.darkGreen} />
     </>
   );
 }

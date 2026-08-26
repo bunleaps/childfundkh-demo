@@ -2,10 +2,8 @@ import { FeaturedVideosSection } from "@/app/components/media-press-release/Feat
 import { MediaReleasesSection } from "@/app/components/media-press-release/MediaReleasesSection";
 import { MediaPressReleaseHero } from "@/app/components/media-press-release/MediaPressReleaseHero";
 import { PublicationsSection } from "@/app/components/media-press-release/PublicationsSection";
-import { ContactSection } from "@/app/components/ContactSection";
 import { GenericSanityPageSections } from "@/app/components/sanity/GenericSanityPageSections";
 import { buildSanityMetadata } from "@/app/components/sanity/metadata";
-import { brandColors } from "@/app/data/site";
 import { client } from "@/sanity/lib/client";
 import { PAGE_BY_ID_QUERY } from "@/sanity/lib/queries";
 
@@ -44,7 +42,6 @@ export default async function MediaPressReleasePage() {
           <MediaReleasesSection />
         </>
       )}
-      <ContactSection backgroundColor={brandColors.darkGreen} />
     </>
   );
 }

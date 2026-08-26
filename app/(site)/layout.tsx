@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
+import { SiteSettingsProvider } from "../components/SiteSettingsProvider";
+import { getSiteSettings } from "../data/site-settings";
 import "../globals.css";
 
 const childFundSans = localFont({
@@ -45,27 +47,37 @@ const childFundBlockRandom2 = localFont({
   src: "../../public/assets/fonts/ChildFund Block/ChildFundBlockRandom2-Regular.otf",
 });
 
-export const metadata: Metadata = {
-  title: "ChildFund Cambodia",
-  description: "A clean starting point for the ChildFund Cambodia website.",
-};
+export const dynamic = "force-dynamic";
 
-export default function SiteLayout({
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+
+  return {
+    title: settings.title,
+    description: settings.footerDescription,
+  };
+}
+
+export default async function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const settings = await getSiteSettings();
+
   return (
     <html
       lang="en"
       className={`${childFundSans.variable} ${childFundBlock.variable} ${childFundBlockRandom2.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-stone-50 font-sans text-slate-950">
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+        <SiteSettingsProvider settings={settings}>
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </SiteSettingsProvider>
       </body>
     </html>
   );

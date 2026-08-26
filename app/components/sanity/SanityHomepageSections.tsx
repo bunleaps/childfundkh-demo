@@ -16,6 +16,7 @@ import {
   values,
   vision,
 } from "../../data/site";
+import { useSiteSettings } from "../SiteSettingsProvider";
 
 const AUTOPLAY_DELAY = 4200;
 
@@ -794,8 +795,11 @@ function SupportersBlock({ section }: { section: SectionValue }) {
 }
 
 function ContactBlock({ section }: { section: SectionValue }) {
+  const siteSettings = useSiteSettings();
   const channels = section.channels?.length
     ? section.channels
+    : siteSettings?.contactChannels?.length
+      ? siteSettings.contactChannels
     : fallbackSections[7].channels || [];
   const graphic = section.graphic || contact.graphic;
 
@@ -819,14 +823,14 @@ function ContactBlock({ section }: { section: SectionValue }) {
           </p>
 
           <div className="flex flex-col gap-8 pt-1 text-lg font-medium leading-none sm:text-2xl lg:justify-start">
-            {channels.map((channel) => {
+            {channels.map((channel, index) => {
               const Icon = contactIcons[channel.type || "email"];
 
               return (
                 <a
                   className="flex items-center gap-4 transition hover:opacity-80"
                   href={channel.href || "#"}
-                  key={channel._key || channel.href}
+                  key={`${channel.href || channel.label}-${index}`}
                 >
                   <Icon
                     aria-hidden="true"

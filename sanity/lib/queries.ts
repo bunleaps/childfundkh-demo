@@ -15,6 +15,57 @@ const seoFields = `
   image{${imageFields}}
 `
 
+const pageHrefField = `
+  select(
+    page->_id == "homePage" || page->template == "home" => "/",
+    page->_id == "whereWeWorkPage" || page->template == "whereWeWork" => "/about-us/where-we-work",
+    page->_id == "theoryAndTeamPage" || page->template == "theoryAndTeam" => "/about-us/theory-and-team",
+    page->_id == "partnersCollaboratorsPage" || page->template == "partnersCollaborators" => "/about-us/our-partners-collaborators",
+    page->_id == "storiesPage" || page->template == "stories" => "/stories",
+    page->_id == "mediaPressReleasePage" || page->template == "mediaPressRelease" => "/media-press-release",
+    page->_id == "opportunityPage" || page->template == "opportunity" => "/opportunity",
+    page->_id == "contactPage" || page->template == "contact" => "/contact-us",
+    defined(page->slug.current) => "/" + page->slug.current
+  )
+`
+
+const navigationLinkFields = `
+  _key,
+  "label": coalesce(label, page->title),
+  "href": coalesce(href, ${pageHrefField})
+`
+
+export const SITE_SETTINGS_QUERY = defineQuery(`
+  *[_type == "siteSettings" && _id == "siteSettings"][0]{
+    title,
+    logo{${imageFields}},
+    footerLogo{${imageFields}},
+    navigation[isHidden != true]{
+      ${navigationLinkFields},
+      children[isHidden != true]{
+        ${navigationLinkFields}
+      }
+    },
+    footerNavigation[isHidden != true]{
+      _key,
+      title,
+      links[isHidden != true]{
+        ${navigationLinkFields}
+      }
+    },
+    footerDescription,
+    address,
+    socialLinks[]{
+      label,
+      href
+    },
+    contactChannels[]{
+      label,
+      href
+    }
+  }
+`)
+
 const articleBodyFields = `
   ...,
   _type == "storyImage" => {

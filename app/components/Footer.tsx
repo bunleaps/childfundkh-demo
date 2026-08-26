@@ -1,15 +1,33 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { FaFacebookF, FaGlobe, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { brandColors, footer } from "../data/site";
+import { useSiteSettings } from "./SiteSettingsProvider";
 
 const socialIcons = {
-  YouTube: FaYoutube,
-  Facebook: FaFacebookF,
-  LinkedIn: FaLinkedinIn,
-} as const;
+  facebook: FaFacebookF,
+  linkedin: FaLinkedinIn,
+  youtube: FaYoutube,
+};
 
 export function Footer() {
+  const siteSettings = useSiteSettings();
+  const footerLogo = siteSettings?.footerLogo || footer.logo;
+  const socialLinks = siteSettings?.socialLinks?.length
+    ? siteSettings.socialLinks
+    : footer.socialLinks;
+  const contactLinks = siteSettings?.contactChannels?.length
+    ? siteSettings.footerContactLinks
+    : footer.contact.map((item) => ({
+        label: `${item.label}: ${item.value}`,
+        href: item.href,
+      }));
+  const footerColumns = siteSettings?.footerColumns?.length
+    ? siteSettings.footerColumns
+    : footer.columns;
+
   return (
     <footer
       className="font-childfund-sans text-white"
@@ -17,16 +35,18 @@ export function Footer() {
     >
       <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 lg:px-8">
         <Image
-          alt={footer.logo.alt}
+          alt={footerLogo.alt}
           className="h-auto w-36"
-          height={footer.logo.height}
-          src={footer.logo.src}
-          width={footer.logo.width}
+          height={footerLogo.height}
+          src={footerLogo.src}
+          width={footerLogo.width}
         />
 
         <div className="mt-6 flex items-center gap-3">
-          {footer.socialLinks.map((link) => {
-            const Icon = socialIcons[link.label];
+          {socialLinks.map((link) => {
+            const Icon =
+              socialIcons[link.label.toLowerCase() as keyof typeof socialIcons] ||
+              FaGlobe;
 
             return (
               <Link
@@ -45,16 +65,17 @@ export function Footer() {
 
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1.55fr]">
           <div className="max-w-md text-sm leading-snug">
-            <p>{footer.description}</p>
+            <p>{siteSettings?.footerDescription || footer.description}</p>
 
-            <p className="mt-8">Address: {footer.address}</p>
+            <p className="mt-8">
+              Address: {siteSettings?.address || footer.address}
+            </p>
 
             <div className="mt-8 space-y-1">
-              {footer.contact.map((item) => (
-                <p key={item.label}>
-                  {item.label}:{" "}
+              {contactLinks.map((item) => (
+                <p key={item.href}>
                   <Link className="hover:underline" href={item.href}>
-                    {item.value}
+                    {item.label}
                   </Link>
                 </p>
               ))}
@@ -62,7 +83,7 @@ export function Footer() {
           </div>
 
           <div className="grid gap-8 sm:grid-cols-3">
-            {footer.columns.map((column) => (
+            {footerColumns.map((column) => (
               <div key={column.title}>
                 <p className="text-sm font-bold">{column.title}</p>
                 <div className="mt-4 flex flex-col gap-3 text-sm">

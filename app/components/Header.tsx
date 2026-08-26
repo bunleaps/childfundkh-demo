@@ -5,9 +5,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiChevronDown, FiSearch } from "react-icons/fi";
 import { brandColors, navigationLinks } from "../data/site";
+import type { SiteNavigationLink } from "../data/site-settings";
+import { useSiteSettings } from "./SiteSettingsProvider";
+
+const fallbackNavigation: SiteNavigationLink[] = navigationLinks.map((item) => ({
+  label: item.label,
+  href: item.href,
+  items: "items" in item ? item.items.map((child) => ({ ...child })) : undefined,
+}));
 
 export function Header() {
   const pathname = usePathname();
+  const siteSettings = useSiteSettings();
+  const logo = siteSettings?.logo || {
+    src: "/assets/logo.png",
+    alt: "ChildFund Cambodia logo",
+    width: 714,
+    height: 188,
+  };
+  const links = siteSettings?.navigation?.length
+    ? siteSettings.navigation
+    : fallbackNavigation;
   const hasLightGreenHeader =
     pathname === "/about-us/our-partners-collaborators";
   const hasOverlayHeader = pathname.startsWith("/stories/");
@@ -28,12 +46,12 @@ export function Header() {
       <div className="mx-auto flex min-h-[70px] w-full max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
-            alt="ChildFund Cambodia logo"
+            alt={logo.alt}
             className="h-10 w-auto"
-            height={48}
+            height={logo.height}
             priority
-            src="/assets/logo.png"
-            width={714}
+            src={logo.src}
+            width={logo.width}
           />
         </Link>
 
@@ -41,22 +59,35 @@ export function Header() {
           aria-label="Primary navigation"
           className="hidden items-center gap-8 text-[15px] font-bold uppercase leading-none tracking-normal lg:flex"
         >
-          {navigationLinks.map((item) => (
+          {links.map((item) => (
             <div className="group relative" key={item.label}>
-              <Link
-                className="flex h-11 items-center gap-1.5 transition hover:text-[#CFFE18]"
-                href={item.href}
-              >
-                {item.label === "What We Do" ? "WHAT WE DO" : item.label}
-                {"items" in item ? (
+              {item.href === "#" && item.items?.length ? (
+                <button
+                  className="flex h-11 items-center gap-1.5 transition hover:text-[#CFFE18]"
+                  type="button"
+                >
+                  {item.label}
                   <FiChevronDown
                     className="size-4 stroke-[2.25]"
                     aria-hidden="true"
                   />
-                ) : null}
-              </Link>
+                </button>
+              ) : (
+                <Link
+                  className="flex h-11 items-center gap-1.5 transition hover:text-[#CFFE18]"
+                  href={item.href}
+                >
+                  {item.label === "What We Do" ? "WHAT WE DO" : item.label}
+                  {item.items?.length ? (
+                    <FiChevronDown
+                      className="size-4 stroke-[2.25]"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </Link>
+              )}
 
-              {"items" in item ? (
+              {item.items?.length ? (
                 <div className="invisible absolute left-0 top-full z-20 w-56 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <div className="rounded-lg border border-black/5 bg-white p-2 shadow-xl">
                     {item.items.map((child) => (
