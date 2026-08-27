@@ -479,8 +479,11 @@ export const MEDIA_RELEASES_QUERY = defineQuery(`
     title,
     publishedAt,
     summary,
+    coverSource,
     coverImage{${imageFields}},
     "fileUrl": file.asset->url,
+    "fileName": file.asset->originalFilename,
+    "fileMimeType": file.asset->mimeType,
     externalUrl
   }
 `)

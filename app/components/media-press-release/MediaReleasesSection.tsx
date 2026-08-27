@@ -16,8 +16,11 @@ type SanityImage = {
 type SanityMediaRelease = {
   _id?: string;
   title?: string;
+  publishedAt?: string;
+  coverSource?: string;
   coverImage?: SanityImage;
   fileUrl?: string;
+  fileMimeType?: string;
   externalUrl?: string;
 };
 
@@ -26,36 +29,79 @@ function fallbackReleases(): MediaReleaseCard[] {
     id: release.title,
     title: release.title,
     href: release.href,
-    image: release.image,
+    preview: {
+      type: "image",
+      image: release.image,
+    },
   }));
+}
+
+function isPdfRelease(release: SanityMediaRelease) {
+  return (
+    Boolean(release.fileUrl) &&
+    (release.fileMimeType === "application/pdf" ||
+      release.fileUrl?.toLowerCase().includes(".pdf"))
+  );
 }
 
 function normalizeReleases(releases: SanityMediaRelease[]): MediaReleaseCard[] {
   const fallback = fallbackReleases();
 
   return releases
-    .map((release, index) => {
+    .map<MediaReleaseCard | null>((release, index) => {
       const fallbackRelease = fallback[index % fallback.length];
-      const href = release.externalUrl || release.fileUrl || fallbackRelease?.href;
-      const image = release.coverImage?.src
-        ? release.coverImage
-        : fallbackRelease?.image;
+      const href =
+        release.externalUrl || release.fileUrl || fallbackRelease?.href;
+      const shouldUseManualCover =
+        release.coverSource === "manual" && Boolean(release.coverImage?.src);
 
-      if (!release.title || !href || !image?.src) {
+      if (!release.title || !href) {
         return null;
       }
 
-      return {
+      if (!shouldUseManualCover && isPdfRelease(release) && release.fileUrl) {
+        const pdfCard: MediaReleaseCard = {
+          id: release._id || release.title,
+          title: release.title,
+          href,
+          publishedAt: release.publishedAt,
+          preview: {
+            type: "pdf",
+            url: release.fileUrl,
+            title: release.title,
+          },
+        };
+
+        return pdfCard;
+      }
+
+      const image = release.coverImage?.src
+        ? release.coverImage
+        : fallbackRelease?.preview.type === "image"
+          ? fallbackRelease.preview.image
+          : null;
+
+      if (!image?.src) {
+        return null;
+      }
+
+      const imageCard: MediaReleaseCard = {
         id: release._id || release.title,
         title: release.title,
         href,
-        image: {
-          src: image.src,
-          alt: image.alt || release.title,
-          width: image.width || 292,
-          height: image.height || 390,
+        publishedAt: release.publishedAt,
+        preview: {
+          type: "image",
+          image: {
+            src: image.src,
+            alt: image.alt || release.title,
+            width: image.width || 292,
+            height: image.height || 390,
+          },
         },
       };
+
+      return imageCard;
     })
     .filter((release): release is MediaReleaseCard => Boolean(release));
 }
