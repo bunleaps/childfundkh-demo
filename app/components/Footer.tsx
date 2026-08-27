@@ -43,7 +43,7 @@ export function Footer() {
         />
 
         <div className="mt-6 flex items-center gap-3">
-          {socialLinks.map((link) => {
+          {socialLinks.map((link, index) => {
             const Icon =
               socialIcons[link.label.toLowerCase() as keyof typeof socialIcons] ||
               FaGlobe;
@@ -53,7 +53,7 @@ export function Footer() {
                 aria-label={link.label}
                 className="flex size-5 items-center justify-center rounded bg-white text-[#0B3D25] transition hover:opacity-80"
                 href={link.href}
-                key={link.label}
+                key={`${link.label}-${link.href}-${index}`}
               >
                 <Icon aria-hidden="true" className="size-3.5" />
               </Link>
@@ -72,8 +72,8 @@ export function Footer() {
             </p>
 
             <div className="mt-8 space-y-1">
-              {contactLinks.map((item) => (
-                <p key={item.href}>
+              {contactLinks.map((item, index) => (
+                <p key={`${item.label}-${item.href}-${index}`}>
                   <Link className="hover:underline" href={item.href}>
                     {item.label}
                   </Link>
@@ -83,15 +83,15 @@ export function Footer() {
           </div>
 
           <div className="grid gap-8 sm:grid-cols-3">
-            {footerColumns.map((column) => (
-              <div key={column.title}>
+            {footerColumns.map((column, columnIndex) => (
+              <div key={`${column.title}-${columnIndex}`}>
                 <p className="text-sm font-bold">{column.title}</p>
                 <div className="mt-4 flex flex-col gap-3 text-sm">
-                  {column.links.map((link) => (
+                  {column.links.map((link, linkIndex) => (
                     <Link
                       className="w-fit transition hover:text-[#CFFE18]"
                       href={link.href}
-                      key={link.label}
+                      key={`${link.label}-${link.href}-${linkIndex}`}
                     >
                       {link.label}
                     </Link>

@@ -43,14 +43,14 @@ export function ContactSection({
           </p>
 
           <div className="flex flex-col gap-8 pt-1 text-lg font-medium leading-none sm:text-2xl lg:justify-start">
-            {channels.map((channel) => {
+            {channels.map((channel, index) => {
               const Icon = icons[channel.type];
 
               return (
                 <a
                   className="flex items-center gap-4 transition hover:opacity-80"
                   href={channel.href}
-                  key={channel.href}
+                  key={`${channel.type}-${channel.href}-${index}`}
                 >
                   <Icon
                     aria-hidden="true"
