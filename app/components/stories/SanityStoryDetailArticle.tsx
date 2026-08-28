@@ -289,7 +289,7 @@ function StoryContent({ blocks }: { blocks?: StoryContentBlock[] }) {
   }
 
   return (
-    <div className="mt-8 grid gap-5">
+    <div className="grid gap-5">
       {blocks.map((block) => {
         const key =
           block._key ||
@@ -466,12 +466,6 @@ export function SanityStoryDetailArticle({ story }: { story: SanityStoryDetail }
 
         <section className="font-childfund-sans px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="mx-auto w-full max-w-4xl">
-            {story.excerpt ? (
-              <p className="border-l-4 border-[#009541]/25 pl-5 text-sm font-normal leading-7 text-[#0B3D25] sm:text-base sm:leading-8">
-                {story.excerpt}
-              </p>
-            ) : null}
-
             <StoryContent blocks={story.content} />
 
             <div className="mt-12 text-center">
