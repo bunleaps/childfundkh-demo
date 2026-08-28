@@ -45,6 +45,7 @@ type PortableTextBlock = {
   caption?: string;
   width?: number;
   height?: number;
+  image?: ImageValue;
 };
 
 type GenericItem =
@@ -187,19 +188,26 @@ function RichText({ blocks }: { blocks?: PortableTextBlock[] }) {
       {blocks.map((block) => {
         const key = block._key || `${block._type}-${block.title || block.text}`;
 
-        if (block._type === "storyImage" && imageSrc(block)) {
+        if (block._type === "storyImage") {
+          const image = block.image || block;
+          const src = imageSrc(image);
+
+          if (!src) {
+            return null;
+          }
+
           return (
             <figure className="my-4" key={key}>
               <Image
-                alt={imageAlt(block)}
+                alt={block.alt || imageAlt(image)}
                 className="h-auto w-full rounded-2xl object-cover"
-                height={imageSize(block, 720).height}
-                src={imageSrc(block)}
-                width={imageSize(block, 1080).width}
+                height={imageSize(image, 720).height}
+                src={src}
+                width={imageSize(image, 1080).width}
               />
-              {block.caption ? (
+              {block.caption || image.caption ? (
                 <figcaption className="mt-3 text-sm opacity-70">
-                  {block.caption}
+                  {block.caption || image.caption}
                 </figcaption>
               ) : null}
             </figure>

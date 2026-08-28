@@ -1,12 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { NextStudio } from "next-sanity/studio/client-component";
 import config from "../../../sanity.config";
-
-const NextStudio = dynamic(
-  () => import("next-sanity/studio").then((module) => module.NextStudio),
-  { ssr: false },
-);
 
 export function StudioClient() {
   return <NextStudio config={config} />;

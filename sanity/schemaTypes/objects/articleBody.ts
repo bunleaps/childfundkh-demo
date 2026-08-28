@@ -48,9 +48,62 @@ export const articleBody = defineType({
     }),
     defineArrayMember({
       name: 'storyImage',
-      title: 'Image with caption',
-      type: 'imageWithAlt',
+      title: 'Story image',
+      type: 'object',
       icon: ImageIcon,
+      fields: [
+        defineField({
+          name: 'image',
+          title: 'Image',
+          type: 'image',
+          options: {
+            hotspot: true,
+          },
+          validation: (rule) =>
+            rule.custom((value, context) => {
+              const parent = context.parent as {asset?: unknown} | undefined
+
+              if (!value && !parent?.asset) {
+                return 'Upload or select an image.'
+              }
+
+              return true
+            }),
+        }),
+        defineField({
+          name: 'alt',
+          title: 'Alt text',
+          type: 'string',
+          description: 'Describe the image for visitors using assistive technology.',
+          validation: (rule) =>
+            rule.custom((value, context) => {
+              const parent = context.parent as {asset?: unknown; image?: unknown} | undefined
+
+              if ((parent?.image || parent?.asset) && !value) {
+                return 'Add alt text before publishing for accessibility.'
+              }
+
+              return true
+            }).warning(),
+        }),
+        defineField({
+          name: 'caption',
+          type: 'text',
+          rows: 2,
+        }),
+      ],
+      preview: {
+        select: {
+          media: 'image',
+        },
+        prepare({media}) {
+          return {
+            title: 'Story image',
+            subtitle: 'Image with caption',
+            media,
+          }
+        },
+      },
     }),
     defineArrayMember({
       name: 'pullQuote',

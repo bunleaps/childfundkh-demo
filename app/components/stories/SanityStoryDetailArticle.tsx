@@ -26,17 +26,30 @@ type PortableTextMarkDef = {
   href?: string;
 };
 
-type StoryBodyBlock = StoryImage & {
+type StoryTextBlock = {
   _key?: string;
   _type?: string;
   style?: string;
   listItem?: string;
   children?: PortableTextSpan[];
   markDefs?: PortableTextMarkDef[];
-  text?: string;
+};
+
+type StoryContentBlock = StoryTextBlock & {
+  _key?: string;
+  _type?: string;
+  src?: string;
+  width?: number;
+  height?: number;
+  text?: StoryTextBlock[] | string;
+  photo?: StoryImage;
+  image?: StoryImage;
+  alt?: string;
+  caption?: string;
   attribution?: string;
   title?: string;
   url?: string;
+  textPosition?: "left" | "right";
 };
 
 export type SanityStoryDetail = {
@@ -49,7 +62,7 @@ export type SanityStoryDetail = {
   author?: {
     name?: string;
   };
-  body?: StoryBodyBlock[];
+  content?: StoryContentBlock[];
 };
 
 function formatDate(value?: string) {
@@ -96,17 +109,22 @@ function getVideoEmbedUrl(url?: string) {
   return url;
 }
 
-function renderSpan(span: PortableTextSpan, markDefs: PortableTextMarkDef[] = []) {
+function renderSpan(
+  span: PortableTextSpan,
+  markDefs: PortableTextMarkDef[] = [],
+  index = 0,
+) {
   let content: ReactNode = span.text || "";
+  const key = span._key || `${span.text || "span"}-${index}`;
 
   span.marks?.forEach((mark) => {
     if (mark === "strong") {
-      content = <strong key={`${span._key}-strong`}>{content}</strong>;
+      content = <strong key={`${key}-strong`}>{content}</strong>;
       return;
     }
 
     if (mark === "em") {
-      content = <em key={`${span._key}-em`}>{content}</em>;
+      content = <em key={`${key}-em`}>{content}</em>;
       return;
     }
 
@@ -117,7 +135,7 @@ function renderSpan(span: PortableTextSpan, markDefs: PortableTextMarkDef[] = []
         <a
           className="font-semibold underline decoration-current/40 transition hover:decoration-current"
           href={markDef.href}
-          key={`${span._key}-link`}
+          key={`${key}-link`}
           rel="noopener noreferrer"
           target={markDef.href.startsWith("http") ? "_blank" : undefined}
         >
@@ -127,39 +145,223 @@ function renderSpan(span: PortableTextSpan, markDefs: PortableTextMarkDef[] = []
     }
   });
 
-  return <span key={span._key || span.text}>{content}</span>;
+  return <span key={key}>{content}</span>;
 }
 
-function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
+const storyTextClassName =
+  "grid gap-5 break-words text-sm font-normal leading-7 text-neutral-900 sm:text-base sm:leading-8";
+
+function StoryText({
+  blocks,
+  className = `mt-8 ${storyTextClassName}`,
+}: {
+  blocks?: StoryTextBlock[];
+  className?: string;
+}) {
   if (!blocks?.length) {
     return null;
   }
 
   return (
-    <div className="mt-8 grid gap-5 text-sm font-normal leading-7 text-neutral-900 sm:text-base sm:leading-8">
-      {blocks.map((block) => {
-        const key = block._key || `${block._type}-${block.text || block.title}`;
+    <div className={className}>
+      {blocks.map((block) => renderStoryTextBlock(block))}
+    </div>
+  );
+}
 
-        if (block._type === "storyImage" && block.src) {
+function renderStoryTextBlock(block: StoryTextBlock) {
+  const key = block._key || `${block._type}-${block.children?.[0]?.text || "text"}`;
+
+  if (block._type !== "block") {
+    return null;
+  }
+
+  const children = block.children?.map((child, index) =>
+    renderSpan(child, block.markDefs, index),
+  );
+
+  if (block.style === "h2") {
+    return (
+      <h2 className="pt-4 font-block text-3xl uppercase leading-none tracking-normal text-[#0B3D25]" key={key}>
+        {children}
+      </h2>
+    );
+  }
+
+  if (block.style === "h3") {
+    return (
+      <h3 className="pt-2 text-xl font-extrabold leading-tight text-[#0B3D25]" key={key}>
+        {children}
+      </h3>
+    );
+  }
+
+  if (block.style === "blockquote") {
+    return (
+      <blockquote className="border-l-4 border-[#009541]/30 pl-5 text-lg font-normal leading-8 text-[#0B3D25]" key={key}>
+        {children}
+      </blockquote>
+    );
+  }
+
+  if (block.listItem) {
+    return (
+      <p className="pl-5" key={key}>
+        <span aria-hidden="true" className="mr-2">
+          {block.listItem === "number" ? "1." : "-"}
+        </span>
+        {children}
+      </p>
+    );
+  }
+
+  return <p key={key}>{children}</p>;
+}
+
+function renderPlainTextBlock(text?: string, key?: string) {
+  if (!text?.trim()) {
+    return null;
+  }
+
+  return (
+    <div className={storyTextClassName} key={key}>
+      {text
+        .split(/\n{2,}/)
+        .map((paragraph) => paragraph.trim())
+        .filter(Boolean)
+        .map((paragraph, index) => (
+          <p key={`${key || "text"}-${index}`}>
+            {paragraph.split("\n").map((line, lineIndex) => (
+              <span key={`${key || "line"}-${index}-${lineIndex}`}>
+                {lineIndex > 0 ? <br /> : null}
+                {line}
+              </span>
+            ))}
+          </p>
+        ))}
+    </div>
+  );
+}
+
+function StoryQuoteBlock({
+  text,
+  textPosition,
+}: {
+  text?: string;
+  textPosition?: "left" | "right";
+}) {
+  if (!text?.trim()) {
+    return null;
+  }
+
+  const textOnLeft = textPosition === "left";
+
+  return (
+    <figure className="my-8 sm:my-10">
+      <div
+        className={`grid items-start gap-4 break-words md:gap-6 ${
+          textOnLeft ? "md:grid-cols-[minmax(0,1fr)_5rem]" : "md:grid-cols-[5rem_minmax(0,1fr)]"
+        }`}
+      >
+        <div
+          aria-hidden="true"
+          className={`font-block-random-2 text-[4.5rem] leading-[0.72] text-neutral-950 sm:text-[6rem] ${
+            textOnLeft ? "md:order-2 md:text-right" : ""
+          }`}
+        >
+          {textOnLeft ? "”" : "“"}
+        </div>
+        <blockquote
+          className={`whitespace-pre-line text-lg font-normal leading-8 tracking-normal text-neutral-950 sm:text-xl sm:leading-9 ${
+            textOnLeft ? "md:order-1" : ""
+          }`}
+        >
+          {text}
+        </blockquote>
+      </div>
+    </figure>
+  );
+}
+
+function StoryContent({ blocks }: { blocks?: StoryContentBlock[] }) {
+  if (!blocks?.length) {
+    return null;
+  }
+
+  return (
+    <div className="mt-8 grid gap-5">
+      {blocks.map((block) => {
+        const key =
+          block._key ||
+          `${block._type}-${block.title || block.url || block.attribution || "content"}`;
+
+        if (block._type === "block") {
+          return renderStoryTextBlock(block);
+        }
+
+        if (block._type === "storyTextBlock") {
+          if (Array.isArray(block.text)) {
+            return <StoryText blocks={block.text} className={storyTextClassName} key={key} />;
+          }
+
+          return renderPlainTextBlock(
+            typeof block.text === "string" ? block.text : undefined,
+            key,
+          );
+        }
+
+        if (block._type === "storyText") {
+          return (
+            <StoryText
+              blocks={Array.isArray(block.text) ? block.text : undefined}
+              className={storyTextClassName}
+              key={key}
+            />
+          );
+        }
+
+        if (
+          block._type === "storyImageBlock" ||
+          block._type === "image" ||
+          block._type === "storyInlineImage" ||
+          block._type === "storyBodyImage"
+        ) {
+          const image = block.photo || block.image || block;
+          const src = image.src || block.src;
+
+          if (!src) {
+            return null;
+          }
+
           return (
             <figure className="my-9 sm:my-12" key={key}>
               <Image
-                alt={block.alt || ""}
+                alt={block.alt || image.alt || ""}
                 className="mx-auto aspect-[665/435] w-full max-w-[48rem] rounded-xl object-cover shadow-[0_18px_40px_rgba(11,61,37,0.22)]"
-                height={block.height || 435}
-                src={block.src}
-                width={block.width || 665}
+                height={image.height || 435}
+                src={src}
+                width={image.width || 665}
               />
-              {block.caption ? (
+              {block.caption || image.caption ? (
                 <figcaption className="mx-auto mt-3 max-w-[48rem] text-center text-[11px] font-semibold text-neutral-500">
-                  {block.caption}
+                  {block.caption || image.caption}
                 </figcaption>
               ) : null}
             </figure>
           );
         }
 
-        if (block._type === "pullQuote") {
+        if (block._type === "storyQuoteBlock") {
+          return (
+            <StoryQuoteBlock
+              key={key}
+              text={typeof block.text === "string" ? block.text : undefined}
+              textPosition={block.textPosition}
+            />
+          );
+        }
+
+        if (block._type === "storyPullQuote") {
           return (
             <figure className="my-8 grid items-center gap-5 sm:my-10 sm:grid-cols-[8rem_minmax(0,1fr)]" key={key}>
               <div
@@ -169,7 +371,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
                 “
               </div>
               <blockquote className="max-w-2xl text-sm font-normal leading-7 text-[#0B3D25] sm:text-base">
-                <p>“{block.text}”</p>
+                <p>“{typeof block.text === "string" ? block.text : ""}”</p>
                 {block.attribution ? (
                   <figcaption className="mt-3 text-xs text-neutral-500">
                     {block.attribution}
@@ -180,7 +382,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
           );
         }
 
-        if (block._type === "videoEmbed") {
+        if (block._type === "storyVideo") {
           const embedUrl = getVideoEmbedUrl(block.url);
 
           return embedUrl ? (
@@ -201,50 +403,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
           ) : null;
         }
 
-        if (block._type !== "block") {
-          return null;
-        }
-
-        const children = block.children?.map((child) =>
-          renderSpan(child, block.markDefs),
-        );
-
-        if (block.style === "h2") {
-          return (
-            <h2 className="pt-4 font-block text-3xl uppercase leading-none tracking-normal text-[#0B3D25]" key={key}>
-              {children}
-            </h2>
-          );
-        }
-
-        if (block.style === "h3") {
-          return (
-            <h3 className="pt-2 text-xl font-extrabold leading-tight text-[#0B3D25]" key={key}>
-              {children}
-            </h3>
-          );
-        }
-
-        if (block.style === "blockquote") {
-          return (
-            <blockquote className="border-l-4 border-[#009541]/30 pl-5 text-lg font-normal leading-8 text-[#0B3D25]" key={key}>
-              {children}
-            </blockquote>
-          );
-        }
-
-        if (block.listItem) {
-          return (
-            <p className="pl-5" key={key}>
-              <span aria-hidden="true" className="mr-2">
-                {block.listItem === "number" ? "1." : "-"}
-              </span>
-              {children}
-            </p>
-          );
-        }
-
-        return <p key={key}>{children}</p>;
+        return null;
       })}
     </div>
   );
@@ -313,7 +472,7 @@ export function SanityStoryDetailArticle({ story }: { story: SanityStoryDetail }
               </p>
             ) : null}
 
-            <StoryBody blocks={story.body} />
+            <StoryContent blocks={story.content} />
 
             <div className="mt-12 text-center">
               <p className="text-xs font-extrabold text-neutral-500">Share on</p>

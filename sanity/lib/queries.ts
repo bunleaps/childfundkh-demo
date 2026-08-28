@@ -69,6 +69,47 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
 const articleBodyFields = `
   ...,
   _type == "storyImage" => {
+    image{${imageFields}},
+    "src": coalesce(image.asset->url, asset->url),
+    "width": coalesce(image.asset->metadata.dimensions.width, asset->metadata.dimensions.width),
+    "height": coalesce(image.asset->metadata.dimensions.height, asset->metadata.dimensions.height)
+  }
+`
+
+const storyContentFields = `
+  ...,
+  _type == "storyText" => {
+    text[]{
+      ...
+    }
+  },
+  _type == "storyTextBlock" => {
+    text[]{
+      ...
+    }
+  },
+  photo{${imageFields}},
+  image{${imageFields}},
+  _type == "storyImageBlock" => {
+    caption,
+    image{${imageFields}}
+  },
+  _type == "storyQuoteBlock" => {
+    text,
+    textPosition
+  },
+  _type == "image" => {
+    ${imageFields}
+  },
+  _type == "storyInlineImage" => {
+    alt,
+    caption,
+    photo{${imageFields}},
+    "src": coalesce(asset->url, photo.asset->url),
+    "width": coalesce(asset->metadata.dimensions.width, photo.asset->metadata.dimensions.width),
+    "height": coalesce(asset->metadata.dimensions.height, photo.asset->metadata.dimensions.height)
+  },
+  _type == "storyBodyImage" => {
     ${imageFields}
   }
 `
@@ -160,7 +201,7 @@ const storyFields = `
   featuredImage{${imageFields}},
   author->{_id, name, role, image{${imageFields}}},
   categories[]->{_id, title, "slug": slug.current},
-  body[]{${articleBodyFields}},
+  content[]{${storyContentFields}},
   seo{${seoFields}}
 `
 
