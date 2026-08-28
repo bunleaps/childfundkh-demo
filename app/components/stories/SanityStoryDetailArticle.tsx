@@ -136,7 +136,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
   }
 
   return (
-    <div className="mt-8 grid gap-5 text-sm font-semibold leading-7 text-white sm:text-base sm:leading-8">
+    <div className="mt-8 grid gap-5 text-sm font-normal leading-7 text-neutral-900 sm:text-base sm:leading-8">
       {blocks.map((block) => {
         const key = block._key || `${block._type}-${block.text || block.title}`;
 
@@ -151,7 +151,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
                 width={block.width || 665}
               />
               {block.caption ? (
-                <figcaption className="mx-auto mt-3 max-w-[48rem] text-center text-[11px] font-semibold text-white/80">
+                <figcaption className="mx-auto mt-3 max-w-[48rem] text-center text-[11px] font-semibold text-neutral-500">
                   {block.caption}
                 </figcaption>
               ) : null}
@@ -164,14 +164,14 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
             <figure className="my-8 grid items-center gap-5 sm:my-10 sm:grid-cols-[8rem_minmax(0,1fr)]" key={key}>
               <div
                 aria-hidden="true"
-                className="font-block-random-2 text-[8rem] leading-[0.72] text-white sm:text-[10rem]"
+                className="font-block-random-2 text-[8rem] leading-[0.72] text-[#0B3D25] sm:text-[10rem]"
               >
                 “
               </div>
-              <blockquote className="max-w-2xl text-sm font-semibold leading-7 text-white sm:text-base">
+              <blockquote className="max-w-2xl text-sm font-normal leading-7 text-[#0B3D25] sm:text-base">
                 <p>“{block.text}”</p>
                 {block.attribution ? (
-                  <figcaption className="mt-3 text-xs text-white/80">
+                  <figcaption className="mt-3 text-xs text-neutral-500">
                     {block.attribution}
                   </figcaption>
                 ) : null}
@@ -193,7 +193,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
                 title={block.title || "Story video"}
               />
               {block.title ? (
-                <figcaption className="mx-auto mt-3 max-w-[48rem] text-center text-[11px] font-semibold text-white/80">
+                <figcaption className="mx-auto mt-3 max-w-[48rem] text-center text-[11px] font-semibold text-neutral-500">
                   {block.title}
                 </figcaption>
               ) : null}
@@ -211,7 +211,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
 
         if (block.style === "h2") {
           return (
-            <h2 className="pt-4 font-block text-3xl uppercase leading-none tracking-normal text-white" key={key}>
+            <h2 className="pt-4 font-block text-3xl uppercase leading-none tracking-normal text-[#0B3D25]" key={key}>
               {children}
             </h2>
           );
@@ -219,7 +219,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
 
         if (block.style === "h3") {
           return (
-            <h3 className="pt-2 text-xl font-extrabold leading-tight text-white" key={key}>
+            <h3 className="pt-2 text-xl font-extrabold leading-tight text-[#0B3D25]" key={key}>
               {children}
             </h3>
           );
@@ -227,7 +227,7 @@ function StoryBody({ blocks }: { blocks?: StoryBodyBlock[] }) {
 
         if (block.style === "blockquote") {
           return (
-            <blockquote className="border-l-4 border-white/35 pl-5 text-lg font-semibold leading-8" key={key}>
+            <blockquote className="border-l-4 border-[#009541]/30 pl-5 text-lg font-normal leading-8 text-[#0B3D25]" key={key}>
               {children}
             </blockquote>
           );
@@ -258,7 +258,7 @@ export function SanityStoryDetailArticle({ story }: { story: SanityStoryDetail }
 
   return (
     <>
-      <article className="text-white" style={{ backgroundColor: brandColors.lightGreen }}>
+      <article className="bg-white text-neutral-900">
         {image?.src ? (
           <section className="relative min-h-[440px] overflow-hidden sm:min-h-[560px] lg:min-h-[650px]">
             <Image
@@ -285,7 +285,7 @@ export function SanityStoryDetailArticle({ story }: { story: SanityStoryDetail }
               <span aria-hidden="true">/</span>
               <span className="text-white">{title}</span>
             </div>
-            <h1 className="mt-6 max-w-4xl font-block text-3xl uppercase leading-none tracking-normal text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mt-6 max-w-4xl font-block text-3xl uppercase leading-none tracking-normal text-[#CFFE18] sm:text-4xl lg:text-5xl">
               {title}
             </h1>
             <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-white/75">
@@ -305,10 +305,10 @@ export function SanityStoryDetailArticle({ story }: { story: SanityStoryDetail }
           </div>
         </section>
 
-        <section className="px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <section className="font-childfund-sans px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="mx-auto w-full max-w-4xl">
             {story.excerpt ? (
-              <p className="text-sm font-semibold leading-7 text-white sm:text-base sm:leading-8">
+              <p className="border-l-4 border-[#009541]/25 pl-5 text-sm font-normal leading-7 text-[#0B3D25] sm:text-base sm:leading-8">
                 {story.excerpt}
               </p>
             ) : null}
@@ -316,7 +316,7 @@ export function SanityStoryDetailArticle({ story }: { story: SanityStoryDetail }
             <StoryBody blocks={story.body} />
 
             <div className="mt-12 text-center">
-              <p className="text-xs font-extrabold text-white/85">Share on</p>
+              <p className="text-xs font-extrabold text-neutral-500">Share on</p>
               <div className="mt-3 flex justify-center gap-3">
                 {[
                   {
@@ -335,7 +335,7 @@ export function SanityStoryDetailArticle({ story }: { story: SanityStoryDetail }
                   return (
                     <a
                       aria-label={item.label}
-                      className="flex size-9 items-center justify-center rounded-full bg-white text-[#009541] transition hover:-translate-y-0.5"
+                      className="flex size-9 items-center justify-center rounded-full bg-[#0B3D25] text-white transition hover:-translate-y-0.5"
                       href={item.href}
                       key={item.label}
                       rel="noopener noreferrer"
@@ -351,7 +351,7 @@ export function SanityStoryDetailArticle({ story }: { story: SanityStoryDetail }
         </section>
       </article>
 
-      <ContactSection backgroundColor={brandColors.darkGreen} />
+      <ContactSection backgroundColor="white" />
     </>
   );
 }

@@ -25,20 +25,20 @@ function QuoteBlock({ block }: { block: Extract<StoryBlock, { type: "quote" }> }
     >
       <div
         aria-hidden="true"
-        className={`font-block-random-2 text-[8rem] leading-[0.72] text-white sm:text-[10rem] ${
+        className={`font-block-random-2 text-[8rem] leading-[0.72] text-[#0B3D25] sm:text-[10rem] ${
           isRightAligned ? "sm:order-2 sm:text-right" : ""
         }`}
       >
         {isRightAligned ? "”" : "“"}
       </div>
       <blockquote
-        className={`max-w-2xl text-sm font-semibold leading-7 text-white sm:text-base ${
+        className={`max-w-2xl text-sm font-normal leading-7 text-[#0B3D25] sm:text-base ${
           isRightAligned ? "sm:ml-auto sm:text-right" : ""
         }`}
       >
         <p>“{block.text}”</p>
         {"attribution" in block ? (
-          <figcaption className="mt-3 text-xs text-white/80">
+          <figcaption className="mt-3 text-xs text-neutral-500">
             {block.attribution}
           </figcaption>
         ) : null}
@@ -61,7 +61,7 @@ function StoryImageBlock({
         src={block.image.src}
         width={block.image.width}
       />
-      <figcaption className="mx-auto mt-3 max-w-[48rem] text-center text-[11px] font-semibold text-white/80">
+      <figcaption className="mx-auto mt-3 max-w-[48rem] text-center text-[11px] font-semibold text-neutral-500">
         {block.caption}
       </figcaption>
     </figure>
@@ -79,8 +79,8 @@ function StoryContentBlock({ block }: { block: StoryBlock }) {
 
   return (
     <div className="grid gap-5">
-      {block.paragraphs.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+      {block.paragraphs.map((paragraph, index) => (
+        <p key={`${paragraph}-${index}`}>{paragraph}</p>
       ))}
     </div>
   );
@@ -109,7 +109,7 @@ function BasicStoryArticle({ story }: { story: Story }) {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="font-childfund-sans mx-auto w-full max-w-5xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
         <Image
           alt={story.image.alt}
           className="aspect-[665/435] w-full rounded-2xl object-cover"
@@ -139,7 +139,7 @@ export function StoryDetailArticle({ story }: { story: Story }) {
 
   return (
     <>
-      <article className="text-white" style={{ backgroundColor: brandColors.lightGreen }}>
+      <article className="bg-white text-neutral-900">
         <section className="relative min-h-[440px] overflow-hidden sm:min-h-[560px] lg:min-h-[650px]">
           <Image
             alt={story.image.alt}
@@ -164,7 +164,7 @@ export function StoryDetailArticle({ story }: { story: Story }) {
               <span aria-hidden="true">/</span>
               <span className="text-white">{story.title}</span>
             </div>
-            <h1 className="mt-6 max-w-4xl font-block text-3xl uppercase leading-none tracking-normal text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mt-6 max-w-4xl font-block text-3xl uppercase leading-none tracking-normal text-[#CFFE18] sm:text-4xl lg:text-5xl">
               {story.title}
             </h1>
             <div className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-white/75">
@@ -174,22 +174,22 @@ export function StoryDetailArticle({ story }: { story: Story }) {
           </div>
         </section>
 
-        <section className="px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <section className="font-childfund-sans px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="mx-auto w-full max-w-4xl">
-            <div className="grid gap-5 text-sm font-semibold leading-7 text-white sm:text-base sm:leading-8">
-              {story.detail.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+            <div className="grid gap-5 text-sm font-normal leading-7 text-neutral-900 sm:text-base sm:leading-8">
+              {story.detail.intro.map((paragraph, index) => (
+                <p key={`${paragraph}-${index}`}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="mt-8 grid gap-2 text-sm font-semibold leading-7 text-white sm:text-base sm:leading-8">
+            <div className="mt-8 grid gap-2 text-sm font-normal leading-7 text-neutral-900 sm:text-base sm:leading-8">
               {story.detail.blocks.map((block, index) => (
                 <StoryContentBlock block={block} key={`${block.type}-${index}`} />
               ))}
             </div>
 
             <div className="mt-12 text-center">
-              <p className="text-xs font-extrabold text-white/85">Share on</p>
+              <p className="text-xs font-extrabold text-neutral-500">Share on</p>
               <div className="mt-3 flex justify-center gap-3">
                 {[
                   { label: "Facebook", icon: FaFacebookF, href: "https://www.facebook.com/" },
@@ -200,7 +200,7 @@ export function StoryDetailArticle({ story }: { story: Story }) {
                   return (
                     <a
                       aria-label={item.label}
-                      className="flex size-9 items-center justify-center rounded-full bg-white text-[#009541] transition hover:-translate-y-0.5"
+                      className="flex size-9 items-center justify-center rounded-full bg-[#0B3D25] text-white transition hover:-translate-y-0.5"
                       href={item.href}
                       key={item.label}
                     >
@@ -214,7 +214,7 @@ export function StoryDetailArticle({ story }: { story: Story }) {
         </section>
       </article>
 
-      <ContactSection backgroundColor={brandColors.darkGreen} />
+      <ContactSection backgroundColor="white" />
     </>
   );
 }

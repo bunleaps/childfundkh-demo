@@ -1,5 +1,10 @@
 import {BlockContentIcon, BlockquoteIcon, ImageIcon, PlayIcon} from '@sanity/icons'
+import {createElement, Fragment, type ReactNode} from 'react'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+
+function InlineQuoteStyle({children}: {children?: ReactNode}) {
+  return createElement(Fragment, null, children)
+}
 
 export const articleBody = defineType({
   name: 'articleBody',
@@ -13,7 +18,7 @@ export const articleBody = defineType({
         {title: 'Normal', value: 'normal'},
         {title: 'Heading', value: 'h2'},
         {title: 'Subheading', value: 'h3'},
-        {title: 'Quote', value: 'blockquote'},
+        {title: 'Quote', value: 'blockquote', component: InlineQuoteStyle},
       ],
       lists: [
         {title: 'Bulleted', value: 'bullet'},
